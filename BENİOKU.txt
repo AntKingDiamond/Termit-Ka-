@@ -1,4 +1,4 @@
-TERMİT KAÇIŞI v3.2 — UYGULAMA PAKETİ
+TERMİT KAÇIŞI v3.3 — UYGULAMA PAKETİ
 =====================================
 
 Bu klasör, oyunun telefona kurulabilen uygulama (PWA) sürümüdür.
@@ -6,6 +6,7 @@ Bu klasör, oyunun telefona kurulabilen uygulama (PWA) sürümüdür.
 yatay ekran ayarı), sw.js (çevrimdışı çalışma), icon-192.png / icon-512.png
 (uygulama ikonu), cover.png (kapak / mağaza görseli).
 
+v3.3: 10 evcil baştan detaylı çizildi + EFSANEVİ Kırkayak Yavrusu: "Karanlık Sır" başarımı (Skritch'i yen) özel kaynak Kırkayak Kalbi'ni verir; Kalp + 3 her element + 3 Ham Bilim ile sentezlenir. Kristal mıknatısı, 6 sn'de engel ısırır, 2 darbe kalkanı, sürü %20 yavaş, +1 zıplama, karanlıkta ışık, Derinlikte +1 can.
 v3.2: Tüm böcek kostümleri baştan çizildi (eklemli bacaklar, parlak kabuklar, bileşik gözler, desenler; geyik böceği boynuzları, arı kanatları, ateşböceği feneri, örümcek gözleri) + tüm mantarlar yeni detaylı çizimle (sap halkası, lameller, benekler, parlaklık).
 v3.1: Cila paketi — Ayarlar (efekt/müzik sesi, zorluk Kolay/Normal/Kâbus, ekran sarsıntısı, titreşim, grafik kalitesi), İstatistikler ekranı, 5 sayfalık Hikâye girişi (ilk oyunda otomatik), gerçek sondan sonra Jenerik (SON... mu?), menüde Derinliğe Dön ve BURG.L ipuçları.
 v3.0: GERÇEK FİNAL! Kraliçe ölünce "EN BÜYÜK HATANI YAPTIN!" — saray çöker, sürü izini kaybeder. Yeni serbest dolaşma bölümü "Derinlik" (←→/A D yürü, ↓ eğil, 5 can, checkpointler): Gizli Duvar (tahta tüneller, kaynayan asit), Kurban Çukuru (tapan termitler, kurban fırlatma, glitch müzik), kayma + uzun düşüş + krater, Ölü Kökler (müziksiz fısıltılar, 7 kayıp termit notu, 3 materyal, dev gölge), Desenli Alan (spor sisi, korkan mantarlar, termit parçası sunağı) ve final boss SKRITCH — dev kırkayak (dalış, gövde süpürme, zehir, tarikatçılar, kaya yağmuru, 3 aşama). GERÇEK SON ekranı + 2 yeni başarım.

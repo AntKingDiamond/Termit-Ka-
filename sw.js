@@ -1,4 +1,4 @@
-const C='termit-kacisi-v3.2-online';
+const C='termit-kacisi-v3.3-online';
 const FILES=['./','index.html','net.js','manifest.webmanifest','icon-192.png','icon-512.png','cover.png'];
 const OPTIONAL=['muzik.mp3'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES).then(()=>Promise.all(OPTIONAL.map(f=>c.add(f).catch(()=>{}))))));self.skipWaiting();});
