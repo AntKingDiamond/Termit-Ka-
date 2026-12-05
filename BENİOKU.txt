@@ -1,0 +1,68 @@
+TERMİT KAÇIŞI v1.5 — UYGULAMA PAKETİ
+=====================================
+
+Bu klasör, oyunun telefona kurulabilen uygulama (PWA) sürümüdür.
+İçindekiler: index.html (oyun), manifest.webmanifest (uygulama bilgileri,
+yatay ekran ayarı), sw.js (çevrimdışı çalışma), icon-192.png / icon-512.png
+(uygulama ikonu), cover.png (kapak / mağaza görseli).
+
+v1.5: Yakalanınca termitler laf sokar, evcil savrulur, sürü yürümeye devam eder.
+v1.4: Laboratuvar (iksir pişir, doğa örneklerini analiz et, elementlerden
+      evcil böcek sentezle; 5 slot, artırılabilir), günlük görevler,
+      Dev Su Böceği kostümü (900 kristal + Batık Tüneli 5 kez geç).
+v1.3: oyuncu karakterleri yeniden çizildi, Termit Kralı kahverengi-siyah kabuklu.
+v1.2: termitler, ahşap duvar, höyükler ve sis baştan çizildi.
+
+v1.1 YENİLİKLER
+- Güçlendirmeler: Turbo Gazoz (hızlan + parçala), Uçan Tüy (üçlü zıplama,
+  basılı tut = süzül), x2 Çarpan, Lab Dronu (engelleri lazerler)
+- Kaynaklar: Özsu, Kuvars, Ham Bilim (kostüm açar)
+- Platformlar: hareketli yaprak, çöken kabuk, mantar raf merdiveni
+- Kostümler: Uğur Böceği, Ateşböceği, Zıplayan Örümcek, Bilim Kaşifi
+- Yeni arayüz (Bilim Terminali), 4 yeni başarım, çok daha fazla detay
+
+ARKADAŞLARINLA CANLI OYNAMAK (ODA KODU)
+Bu paket, oyunu kendi sitende yayınladığında herkesin (hesapsız) aynı odaya
+girebilmesi için gerçek çok oyunculu bağlantı (PeerJS / WebRTC) içerir.
+1. Klasörü Netlify'a yükle (aşağıdaki Yol 1) ve linki arkadaşına at.
+2. Sen: Yarış Kodu > Yeni Kod Oluştur > Koşmaya Başla  (oda kurucusu sensin ♛)
+3. Arkadaşın: Yarış Kodu > aynı kodu yaz > Koşmaya Başla  (yanında belirir)
+4. Sen BAŞLAT'a bas: ikiniz aynı anda koşmaya başlarsınız.
+Not: Bağlantı için ikinizin de internete bağlı olması gerekir. Çok nadiren bazı
+okul/şirket ağları bu tür bağlantıları engelleyebilir; mobil veriyle deneyin.
+
+YOL 1 — EN KOLAYI: Telefona kurulabilen web uygulaması (ücretsiz)
+1. Klasörü bir web sitesine yükle. Ücretsiz seçenekler:
+   - Netlify Drop: netlify.com'da hesap aç, "Deploy manually" bölümüne
+     bu klasörü sürükle-bırak yap.
+   - GitHub Pages: yeni bir depo aç, dosyaları yükle,
+     Settings > Pages bölümünden yayına al.
+2. Sana verilen linki telefonunda aç.
+   - Android (Chrome): menü > "Ana ekrana ekle" / "Uygulamayı yükle"
+   - iPhone (Safari): Paylaş > "Ana Ekrana Ekle"
+3. Oyun artık ikonuyla, tam ekran ve yatay açılan bir uygulama gibi çalışır.
+
+YOL 2 — GOOGLE PLAY'E YÜKLEMEK
+1. Önce Yol 1'deki gibi oyunu bir web adresine koy.
+2. pwabuilder.com sitesine bu adresi gir, "Package for stores" > Android seç.
+   Sana Play Store'a yüklenebilir bir Android paketi (zip) verir.
+3. Google Play Console'da geliştirici hesabı aç (tek seferlik ücretli),
+   paketi yükle, kapak olarak cover.png'yi kullan.
+4. Paketin içindeki assetlinks.json dosyasını sitende
+   /.well-known/ klasörüne koy (adres çubuğu gizlensin diye).
+
+YOL 3 — APPLE APP STORE
+Mac bilgisayar, Xcode ve yıllık ücretli Apple geliştirici hesabı gerekir.
+PWABuilder'ın iOS paketi veya Capacitor aracı kullanılabilir.
+
+NOT: Mağazaya koymadan önce oyunun içindeki "BURG.L" ve diğer oyunlara
+gönderme yapan isimleri kendi isimlerinle değiştirmeni öneririm.
+
+MÜZİK (İSTEĞE BAĞLI)
+Oyun, bu klasörde "muzik.mp3" adında bir dosya bulursa onu arka plan müziği
+olarak çalar ve menünün altına şu krediyi yazar:
+  Müzik: 8-Bit RPG Music - Boss Battle – Adam Haynes
+Dosyayı bestecinin resmi sayfasından edin: adamhaynes.itch.io/8-bit-rpg-music-collection
+(Besteci, parçalarını kullananların kendisini açıkça kredilendirmesini istiyor.)
+İndirdiğin "Boss Battle" dosyasının adını muzik.mp3 yap ve index.html'in yanına koy.
+Dosya yoksa oyun kendi müziğini ("Sinsi Adımlar") çalar.
