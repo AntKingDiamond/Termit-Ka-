@@ -1,4 +1,4 @@
-TERMİT KAÇIŞI v3.4 — UYGULAMA PAKETİ
+TERMİT KAÇIŞI v3.5 — UYGULAMA PAKETİ
 =====================================
 
 Bu klasör, oyunun telefona kurulabilen uygulama (PWA) sürümüdür.
@@ -6,6 +6,7 @@ Bu klasör, oyunun telefona kurulabilen uygulama (PWA) sürümüdür.
 yatay ekran ayarı), sw.js (çevrimdışı çalışma), icon-192.png / icon-512.png
 (uygulama ikonu), cover.png (kapak / mağaza görseli).
 
+v3.5: Günlük Çarkıfelek (bedava günlük çevirme, 7 gün serisi, Altın Burger), Laboratuvar → Oyunlar: Burger Ustası ve İksir Eşleştirme (günde 3 ödüllü), mevsim etkinlikleri (kış karı, yılbaşı hediye kristalleri, bahar yaprakları, yaz ateşböcekleri, güz yaprakları, Cadılar termit kabakları) + 4 mevsim kostümü (o mevsimde 500 m koş).
 v3.4: Çöp Alanı yepyeni (kurgusal markalar: FIŞKIR, LİMONİK, ÇITIRIK, MISIRIX, TATLİŞ, MEYVİŞ, PIRILTI; ezik, kokuşmuş, yığılmış, kırık çöpler, sinekler), Gün Işığı biyomuna dokulu tavan/sarkıt/kök/eğrelti, detaylı ev, gövdeyle bütün kütük kesitleri, tüm platformlar yeniden (yosunlu kütük, çivili tahta, yaprak, kabuk, raf mantarı, kıymık sütun), detaylı arka plan böcekleri, Skritch arenası (kozalar, parlayan mantarlar, hasar çatlakları, darbe izleri), 3 yeni kostüm (Peygamber Devesi, Gergedan Böceği, Mavi Kelebek) ve özel yükleme ekranı.
 v3.3: 10 evcil baştan detaylı çizildi + EFSANEVİ Kırkayak Yavrusu: "Karanlık Sır" başarımı (Skritch'i yen) özel kaynak Kırkayak Kalbi'ni verir; Kalp + 3 her element + 3 Ham Bilim ile sentezlenir. Kristal mıknatısı, 6 sn'de engel ısırır, 2 darbe kalkanı, sürü %20 yavaş, +1 zıplama, karanlıkta ışık, Derinlikte +1 can.
 v3.2: Tüm böcek kostümleri baştan çizildi (eklemli bacaklar, parlak kabuklar, bileşik gözler, desenler; geyik böceği boynuzları, arı kanatları, ateşböceği feneri, örümcek gözleri) + tüm mantarlar yeni detaylı çizimle (sap halkası, lameller, benekler, parlaklık).
