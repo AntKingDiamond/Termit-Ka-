@@ -1,4 +1,4 @@
-TERMİT KAÇIŞI v1.7 — UYGULAMA PAKETİ
+TERMİT KAÇIŞI v1.8 — UYGULAMA PAKETİ
 =====================================
 
 Bu klasör, oyunun telefona kurulabilen uygulama (PWA) sürümüdür.
@@ -6,6 +6,7 @@ Bu klasör, oyunun telefona kurulabilen uygulama (PWA) sürümüdür.
 yatay ekran ayarı), sw.js (çevrimdışı çalışma), icon-192.png / icon-512.png
 (uygulama ikonu), cover.png (kapak / mağaza görseli).
 
+v1.8: 10. biyom "Dış Yüzey", yüzeye fırlama sinematiği, menüde Bilgi (biyom rehberi).
 v1.7: Termit Kralı kovalamaca savaşı (ZIPLA/EĞİL uyarıları, iniş işaretleri),
       yenilince kral uçuruma düşer.
 v1.6: 9. biyom "Gün Işığına Karşı" (eğimli rampalar, tavandan ışık), yeni sinematik,
