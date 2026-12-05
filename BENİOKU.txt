@@ -1,4 +1,4 @@
-TERMİT KAÇIŞI v1.5 — UYGULAMA PAKETİ
+TERMİT KAÇIŞI v1.6 — UYGULAMA PAKETİ
 =====================================
 
 Bu klasör, oyunun telefona kurulabilen uygulama (PWA) sürümüdür.
@@ -6,6 +6,8 @@ Bu klasör, oyunun telefona kurulabilen uygulama (PWA) sürümüdür.
 yatay ekran ayarı), sw.js (çevrimdışı çalışma), icon-192.png / icon-512.png
 (uygulama ikonu), cover.png (kapak / mağaza görseli).
 
+v1.6: 9. biyom "Gün Işığına Karşı" (eğimli rampalar, tavandan ışık), yeni sinematik,
+      30 farklı alaycı termit mesajı.
 v1.5: Yakalanınca termitler laf sokar, evcil savrulur, sürü yürümeye devam eder.
 v1.4: Laboratuvar (iksir pişir, doğa örneklerini analiz et, elementlerden
       evcil böcek sentezle; 5 slot, artırılabilir), günlük görevler,
