@@ -2356,6 +2356,15 @@ function drawVictory(){vicT+=1/60;const w=Math.min(620,W-30),p=panel(w,420),cx=W
   const bw=Math.min(240,(w-60)/2);button(cx-bw-8,p.y+320,bw,48,'Sonsuz Moda Devam',true,continueEndless);button(cx+8,p.y+320,bw,48,'Ana Menü',false,goMenu);}
 
 /* ---------- v2.1 detail layers ---------- */
+function drawNymph(g,x,y,sc,rot,ph,col){g.save();g.translate(x,y);g.rotate(rot);g.scale(sc,sc);const c=col||'#efe6d4';
+  g.strokeStyle=c;g.lineWidth=1.1;g.lineCap='round';
+  for(let k=0;k<3;k++){const lx=-2+k*4,sw=Math.sin(ph+k*2)*1.5;g.beginPath();g.moveTo(lx,0);g.lineTo(lx-2+sw,5);g.lineTo(lx-4+sw,7);g.moveTo(lx,0);g.lineTo(lx-2-sw,-5);g.lineTo(lx-4-sw,-7);g.stroke();}
+  g.fillStyle=c;g.beginPath();g.ellipse(-9,0,8,4.6,0,0,7);g.fill();
+  g.strokeStyle='rgba(120,90,60,.35)';g.lineWidth=.8;for(let k=0;k<4;k++){g.beginPath();g.moveTo(-14+k*3,-4);g.lineTo(-14+k*3,4);g.stroke();}
+  g.fillStyle=c;g.beginPath();g.ellipse(1,0,3.6,3,0,0,7);g.fill();
+  g.beginPath();g.ellipse(7,0,4,3.6,0,0,7);g.fill();g.fillStyle='rgba(200,160,110,.6)';g.beginPath();g.arc(10,0,1.4,0,7);g.fill();
+  g.strokeStyle=c;g.lineWidth=.9;const aw=Math.sin(ph*1.3)*.2;g.beginPath();g.moveTo(9,-2);g.quadraticCurveTo(13,-6,16,-6+aw*8);g.moveTo(9,2);g.quadraticCurveTo(13,6,16,6-aw*8);g.stroke();
+  g.restore();}
 const PAL_WALL=(()=>{const c=document.createElement('canvas');c.width=1600;c.height=360;const g=c.getContext('2d'),R2=(a,b)=>a+Math.random()*(b-a);
   g.fillStyle='#3a1a0c';g.fillRect(0,0,1600,360);
   for(let i=0;i<500;i++){g.fillStyle=Math.random()<.5?'rgba(0,0,0,.18)':'rgba(255,190,140,.05)';g.beginPath();g.ellipse(R2(0,1600),R2(0,360),R2(2,10),R2(2,6),R2(0,3),0,7);g.fill();}
@@ -2363,7 +2372,7 @@ const PAL_WALL=(()=>{const c=document.createElement('canvas');c.width=1600;c.hei
     const gg=g.createRadialGradient(cx-rx*.2,cy-ry*.3,2,cx,cy,rx*1.1);gg.addColorStop(0,'#0c0402');gg.addColorStop(.75,'#1a0a04');gg.addColorStop(1,'#4a2410');g.fillStyle=gg;g.beginPath();g.ellipse(cx,cy,rx,ry,0,0,7);g.fill();
     g.strokeStyle='rgba(220,150,100,.14)';g.lineWidth=3;g.beginPath();g.ellipse(cx,cy+1,rx,ry,0,Math.PI*.15,Math.PI*.85);g.stroke();g.strokeStyle='rgba(0,0,0,.45)';g.lineWidth=4;g.beginPath();g.ellipse(cx,cy-1,rx+2,ry+2,0,Math.PI*1.1,Math.PI*1.9);g.stroke();
     const r=Math.random();if(r<.22){g.fillStyle='#8a7258';for(let k=0;k<4;k++){g.beginPath();g.ellipse(cx-10+k*7,cy+8-(k%2)*7,4.5,6.5,.3,0,7);g.fill();}g.fillStyle='rgba(255,230,200,.25)';g.beginPath();g.arc(cx-12,cy+4,1.4,0,7);g.fill();}
-    else if(r<.34){g.strokeStyle='#7a6450';g.lineWidth=7;g.beginPath();g.arc(cx,cy+2,10,Math.PI*.2,Math.PI*1.6);g.stroke();g.fillStyle='#6a4a30';g.beginPath();g.arc(cx+8,cy-6,3.5,0,7);g.fill();g.strokeStyle='rgba(60,40,25,.6)';g.lineWidth=1;for(let k=0;k<4;k++){g.beginPath();g.arc(cx,cy+2,10,Math.PI*(.4+k*.3),Math.PI*(.42+k*.3));g.stroke();}}}
+    else if(r<.34){drawNymph(g,cx+4,cy+6,1.1,R2(-.3,.3),R2(0,6),'#9a8670');if(Math.random()<.5)drawNymph(g,cx-6,cy-6,.9,Math.PI+R2(-.3,.3),R2(0,6),'#8a7660');}}
   g.fillStyle='rgba(20,8,3,.35)';g.fillRect(0,0,1600,360);return c;})();
 const SURF_FAR=(()=>{const c=document.createElement('canvas');c.width=2000;c.height=260;const g=c.getContext('2d'),R2=(a,b)=>a+Math.random()*(b-a);
   // treeline
@@ -2407,7 +2416,7 @@ function drawSurfaceNear(a,top,sx){ctx.save();ctx.globalAlpha=a;
 function drawPalaceExtras(a,top,sx){ctx.save();ctx.globalAlpha=a;
   {const per=1600,o=((-sx*.12)%per+per)%per-per;for(let x=o;x<W;x+=per)ctx.drawImage(PAL_WALL,x,top+60);}
   // larvae wiggling + glowing eggs over the cell wall
-  for(let k=0;k<4;k++){const px=((k*397-sx*.12)%1600+1600)%1600-30,py=top+100+(k*61%250);ctx.globalAlpha=a*(.2+.15*Math.sin(time*2+k));ctx.drawImage(GLOW_W,px-24,py-24,48,48);ctx.globalAlpha=a*.7;ctx.strokeStyle='#bfae90';ctx.lineWidth=5;ctx.beginPath();ctx.arc(px,py,7,Math.PI*.2+Math.sin(time*4+k)*.4,Math.PI*1.6+Math.sin(time*4+k)*.4);ctx.stroke();}
+  for(let k=0;k<4;k++){const px=((k*397-sx*.12)%1600+1600)%1600-30,py=top+100+(k*61%250);ctx.globalAlpha=a*(.2+.15*Math.sin(time*2+k));ctx.drawImage(GLOW_W,px-24,py-24,48,48);ctx.globalAlpha=a*.75;drawNymph(ctx,px+Math.sin(time*.5+k)*20,py,1.2,Math.cos(time*.5+k)>0?0:Math.PI,time*9+k,'#d8ccb4');}
   // ventilation shafts with rising air
   for(let k=0;k<3;k++){const px=((k*560+200-sx*.2)%1680+1680)%1680-60;ctx.fillStyle='rgba(10,4,2,.55)';ctx.fillRect(px-18,top-60,36,GROUND-top-120);if(!lowFx)for(let m=0;m<6;m++){const yy=GROUND-140-((time*60+m*45+k*30)%(GROUND-top-80));ctx.fillStyle='rgba(255,200,150,.25)';ctx.fillRect(px-10+Math.sin(time*3+m)*6,yy,2,6);}}
   // ceiling mud stalactites with drips
