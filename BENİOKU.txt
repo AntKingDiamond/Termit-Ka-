@@ -1,4 +1,4 @@
-TERMİT KAÇIŞI v2.0 — UYGULAMA PAKETİ
+TERMİT KAÇIŞI v2.1 — UYGULAMA PAKETİ
 =====================================
 
 Bu klasör, oyunun telefona kurulabilen uygulama (PWA) sürümüdür.
@@ -6,6 +6,7 @@ Bu klasör, oyunun telefona kurulabilen uygulama (PWA) sürümüdür.
 yatay ekran ayarı), sw.js (çevrimdışı çalışma), icon-192.png / icon-512.png
 (uygulama ikonu), cover.png (kapak / mağaza görseli).
 
+v2.1: Kraliçe artık yürüyor ve "HAMLE" saldırısı yapıyor (kayarak altından geç!), bağlı/detaylı yumurta kesesi + hizmetçi işçiler; Saray daha zor (muhafız sıraları, asit havuzları, düşen yumurtalar, daha sık engel) ve detaylı (yumurta hücreli duvar, larvalar, havalandırma bacaları, damlayan sarkıtlar); Dış Yüzey arka planı: ağaçlar, ev, çit, çalı, geniş yapraklar, örümcek ağı, uğur böceği, arılar, yusufçuk, karahindiba tohumları, salyangoz.
 v2.0: FİNAL! 12. biyom Kraliçe Sarayı, toprak çöküşü geçişi, Termit Kraliçesi
       savaşı (kraldan 2 kat güçlü), zafer ekranı, Altın Kaşif kostümü, sonsuz mod.
 v1.9: 11. biyom Çimen Ormanı, checkpoint sistemi, 4 yeni evcil böcek,
