@@ -1,4 +1,4 @@
-TERMİT KAÇIŞI v4.4 — UYGULAMA PAKETİ
+TERMİT KAÇIŞI v4.5 — UYGULAMA PAKETİ
 =====================================
 
 Bu klasör, oyunun telefona kurulabilen uygulama (PWA) sürümüdür.
@@ -6,6 +6,7 @@ Bu klasör, oyunun telefona kurulabilen uygulama (PWA) sürümüdür.
 yatay ekran ayarı), sw.js (çevrimdışı çalışma), icon-192.png / icon-512.png
 (uygulama ikonu), cover.png (kapak / mağaza görseli).
 
+v4.5: Bot yarışında başlangıç biyomu seçimi (12 biyom + rastgele)
 v4.4: Bot yarışında bosslar, ev ve hava durumu açık; botlar izleyip tezahürat yapıyor; Derinliğe inince yarış biter, botlar yol arkadaşı olur; arka plan, not ve Skritch tepkileri; etrafa bakma, keşif
 v4.3.1: Düzeltme: solucanla uzun süre yeraltında kalınca donma; yeni yüklenme ekranı termitleri; çizim hatalarında oyun artık donmuyor
 v4.3: Bot kişilikleri: sollama/geçilme diyalogları, kafaya basınca alay, arazi ve sürü tepkileri, rastgele zıplama, daha dayanıklı botlar
