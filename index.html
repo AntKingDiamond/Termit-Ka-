@@ -4991,7 +4991,10 @@ const PFILT=[['Normal','none'],['Sepya','sepia(.85) contrast(1.05)'],['Siyah-Bey
 function photoOpen(){if(state!=='play')return;photo={f:0,z:1,hud:false,t:0,saved:0};if(botRace)for(const b of botRace.bots)if(!b.out&&b.on){b.vy=-700;b.on=false;}tone('square',1200,600,.08,.05);noise(.08,.1,4000);flash=.6;flashCol='255,255,255';}
 function photoClose(){photo=null;}
 function photoKey(c){if(c==='Escape'||nkMatch('photo',c)||c==='Space'){photoClose();return;}const m=/^Digit([1-5])$/.exec(c);if(m){photo.f=+m[1]-1;return;}if(c==='KeyZ'){photo.z=photo.z===1?1.6:1;return;}if(c==='KeyH'){photo.hud=!photo.hud;return;}if(c==='KeyS'||c==='Enter')photoSave();if(c==='ArrowRight')photo.f=(photo.f+1)%PFILT.length;if(c==='ArrowLeft')photo.f=(photo.f+PFILT.length-1)%PFILT.length;}
-function photoSave(){try{const tc=document.createElement('canvas');tc.width=cv.width;tc.height=cv.height;const tx=tc.getContext('2d');tx.drawImage(cv,0,0);const a=document.createElement('a');a.download='termit-kacisi-foto.png';a.href=tc.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();photo.saved=2;sfx.coin();}catch(e){photo.saved=-2;}}
+function photoSave(){try{const tc=document.createElement('canvas');tc.width=cv.width;tc.height=cv.height;const tx=tc.getContext('2d');tx.drawImage(cv,0,0);
+  const fb=()=>{const a=document.createElement('a');a.download='termit-kacisi-foto.png';a.href=tc.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();if(photo)photo.saved=2;sfx.coin();};
+  const C=window.claude;if(C&&typeof C.use==='function'){tc.toBlob(async bl=>{try{const d=await C.use('downloads');if(!d){fb();return;}await d.save({filename:'termit-kacisi-foto.png',data:bl});if(photo)photo.saved=2;sfx.coin();}catch(e){if(photo)photo.saved=-2;}},'image/png');return;}
+  fb();}catch(e){if(photo)photo.saved=-2;}}
 let photoShot=null;
 const _up46=update;update=function(dt){if(photo){photo.t+=dt;if(photo.t<.35){return _up46.call(this,dt);}photo.saved=photo.saved>0?Math.max(0,photo.saved-dt):photo.saved<0?Math.min(0,photo.saved+dt):0;return;}return _up46.apply(this,arguments);};
 const _hud46=drawHUD;drawHUD=function(){if(photo&&!photo.hud)return;_hud46.apply(this,arguments);if(state==='play'&&!photo)drawAbilityHUD();};
