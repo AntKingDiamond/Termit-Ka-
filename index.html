@@ -3961,7 +3961,7 @@ function drawLabMounts(x0,cy,iw,ch0){const cw=(iw-30)/4,ch=ch0-26;
     if(own)button(X+14,cy+ch-52,cw-28,38,'Açık ✓',true,()=>{});
     else{costChips(M.cost,mx,cy+ch-70);button(X+14,cy+ch-44,cw-28,34,'Evcilleştir',canPay(M.cost),()=>{if(!pay(M.cost)){labSay('Element yetmiyor!');sfx.warn&&sfx.warn();return;}lab.mounts.push(k);saveLab();labSay(M.n+' evcilleştirildi! 🐾');sfx.ach();});}});
   if(labMsgT<=0)txt('Binekler koşuda eyer olarak çıkar. Evcilleştirdiklerin karşına çıkar.',x0+iw/2,cy+ch+14,12,'#b9e39a','center',600);}
-Object.assign(I18N.en,{'v4.8  •  YENİ: Detaylı engeller, sinematik Skritch girişi, animasyonlu paneller, örgü kış atkısı':'v4.8  •  NEW: Detailed obstacles, cinematic Skritch entrance, animated panels, knitted winter scarves','Yetenek (R)':'Ability (R)','Çekirge':'Grasshopper','Bok Böceği':'Dung Beetle','Yusufçuk':'Dragonfly','Solucan':'Earthworm','ÇEKİRGE!':'GRASSHOPPER!','BOK BÖCEĞİ!':'DUNG BEETLE!','YUSUFÇUK!':'DRAGONFLY!','SOLUCAN!':'EARTHWORM!',
+Object.assign(I18N.en,{'v4.9  •  YENİ: Posta kutusu (E) ve Fırsatlar (F): günlük indirimler, süreli paketler!':'v4.9  •  NEW: Mailbox (E) and Deals (F): daily discounts, limited-time bundles!','Yetenek (R)':'Ability (R)','Çekirge':'Grasshopper','Bok Böceği':'Dung Beetle','Yusufçuk':'Dragonfly','Solucan':'Earthworm','ÇEKİRGE!':'GRASSHOPPER!','BOK BÖCEĞİ!':'DUNG BEETLE!','YUSUFÇUK!':'DRAGONFLY!','SOLUCAN!':'EARTHWORM!',
   'Dev zıplama  •  havada basılı tut: süzül':'Giant jumps  •  hold in the air: glide','Önündeki dev top yoldaki her şeyi ezer':'Its giant ball crushes everything in the way','Zıplamayı basılı tut: uç  •  suda oksijen bitmez':'Hold jump: fly  •  no oxygen loss in water','Aşağı tuşu: toprağa dal, engellerin altından geç':'Down: burrow underground, pass under obstacles',
   'BİNEKLER':'MOUNTS','Evcilleştir':'Tame','Açık ✓':'Unlocked ✓','Bindin ✓':'Ridden ✓','Henüz binmedin':'Not ridden yet','Binekler koşuda eyer olarak çıkar. Evcilleştirdiklerin karşına çıkar.':'Mounts appear as saddles during runs. Tamed mounts can show up.',
   'Bineğin kaçtı!':'Your mount ran away!','Binek yoruldu!':'Your mount got tired!','Kuzen buluşması! +50':'Cousin reunion! +50','TOP! +20':'BALL! +20','Toprak enerjisi bitti!':'Out of burrow energy!','evcilleştirildi! 🐾':'tamed! 🐾','Element yetmiyor!':'Not enough elements!',
@@ -5659,6 +5659,169 @@ function drawAltar(x,y){const D=deep,k=clamp(D.altarK||0,0,1),T=time,seq=!!D.seq
     ctx.globalAlpha=k*(.5+.2*Math.sin(T*6));ctx.drawImage(GLOW_V,-160,-200,320,320);ctx.restore();}
   ctx.restore();}
 
+/* ---------- v4.8e: Posta kutusu + Fırsatlar (günlük indirim, süreli paketler) ---------- */
+let mailS={read:{},claimed:{},bought:{},shopDay:''};
+try{const m=JSON.parse(localStorage.getItem('tkMail')||'null');if(m)mailS=Object.assign(mailS,m);}catch(e){}
+function saveMail(){try{localStorage.setItem('tkMail',JSON.stringify(mailS));}catch(e){}}
+function dayKey(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function dSeed(str){let h=2166136261;for(const c of str){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return ()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return ((h>>>0)%100000)/100000;};}
+function fmtLeft(ms){ms=Math.max(0,ms);const m=Math.floor(ms/60000),h=Math.floor(m/60),d=Math.floor(h/24);if(d>0)return TL(d+'g '+(h%24)+'sa kaldı');if(h>0)return TL(h+'sa '+(m%60)+'dk kaldı');return TL(Math.max(1,m)+'dk kaldı');}
+function fmtClock(ms){ms=Math.max(0,ms);const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s/60)%60,ss=s%60;return [h,m,ss].map(v=>String(v).padStart(2,'0')).join(':');}
+/* ödül yardımcıları */
+function grantX(g){const r={};for(const k in g){if(k==='pot'){for(const p in g.pot)lab.pot[p]=(lab.pot[p]||0)+g.pot[p];}else r[k]=g[k];}if(Object.keys(r).length)grant(r);saveLab();}
+function giftList(g){const L=[];for(const k in g){if(k==='pot'){for(const p in g.pot)L.push(['pot',p,g.pot[p]]);}else L.push([ELEMS[k]?'el':k==='c'?'c':'res',k,g[k]]);}return L;}
+function giftIcon(it,x,y,s){const [t,k]=it;if(t==='pot'){const P2=POTIONS.find(q=>q.id===k);if(P2&&P2.ic==='burger')burgerIcon(x,y+1,.9*s);else puIcon(P2?P2.ic:'vial',x,y,.85*s);}else if(t==='el')elemIcon(k,x,y,.95*s);else if(t==='c')resIcon('crystal',x,y,1*s);else resIcon(k,x,y,.9*s);}
+function giftName(it){const [t,k]=it;if(t==='pot'){const P2=POTIONS.find(q=>q.id===k);return P2?P2.n:k;}if(t==='el')return ELEMS[k].n;if(t==='c')return 'Kristal';return RESI[k]?RESI[k].n:k;}
+function giftChips(g,cx,y,s){const L=giftList(g),cw=56*(s||1);let x=cx-L.length*cw/2+cw/2-8;for(const it of L){ctx.fillStyle='rgba(255,255,255,.07)';rr(x-14,y-14,cw-6,28,8);ctx.fill();giftIcon(it,x,y,s||1);txt('×'+it[2],x+12,y+1,13,'#fff3d6','left',800);x+=cw;}}
+/* ---- mağaza ---- */
+const SHOPP=[{id:'kalkan',n:'Kalkan İksiri',g:{pot:{kalkan:1}},v:90},{id:'miknatis',n:'Mıknatıs İksiri',g:{pot:{miknatis:1}},v:110},{id:'kovucu',n:'Sürü Kovucu',g:{pot:{kovucu:1}},v:100},{id:'tonik',n:'Bilim Toniği',g:{pot:{tonik:1}},v:85},
+  {id:'su',n:'Su Şişesi',g:{su:5},v:60},{id:'yasam',n:'Yaşam Özü',g:{yasam:5},v:60},{id:'toprak',n:'Toprak Kesesi',g:{toprak:5},v:60},{id:'enerji',n:'Enerji Hücresi',g:{enerji:5},v:70},
+  {id:'sap',n:'Özsu Damlası',g:{sap:5},v:80},{id:'qz',n:'Kuvars Kesesi',g:{qz:3},v:100},{id:'sci',n:'Ham Bilim Küresi',g:{sci:2},v:130}];
+function dailyDeals(){const dk=dayKey(),R=dSeed('deal'+dk),pool=SHOPP.slice(),out=[];for(let i=0;i<3;i++){const j=Math.floor(R()*pool.length),it=pool.splice(j,1)[0],d=[20,25,30,40,50][Math.floor(R()*5)];out.push({...it,d,price:Math.max(5,Math.round(it.v*(1-d/100)/5)*5),key:'d'+dk+it.id});}return out;}
+function endOfDay(){const d=new Date();d.setHours(24,0,0,0);return d.getTime();}
+function endOfWeek(){const d=new Date();const dw=(d.getDay()+6)%7;d.setDate(d.getDate()+(7-dw));d.setHours(0,0,0,0);return d.getTime();}
+function weekKey(){const d=new Date(),dw=(d.getDay()+6)%7;d.setDate(d.getDate()-dw);return dayKey(d);}
+function activePacks(){const d=new Date(),mo=d.getMonth()+1,dy=d.getDate(),dw=d.getDay(),y=d.getFullYear(),L=[];
+  L.push({key:'hafta'+weekKey(),n:'Haftalık Bilim Paketi',desc:'Her hafta yenilenir',g:{pot:{tonik:2},sci:1,enerji:4},price:160,end:endOfWeek(),col:'#9fe6ff'});
+  if(dw===6||dw===0)L.push({key:'hs'+weekKey(),n:'Hafta Sonu Koşu Paketi',desc:'Sadece cumartesi ve pazar',g:{pot:{kalkan:2,miknatis:2},sap:5},price:220,end:endOfWeek(),col:'#ffd36a'});
+  if(mo===12||mo<=2){const ey=mo===12?y+1:y,e=new Date(ey,2,1).getTime();L.push({key:'kis'+(mo===12?y:y-1),n:'Kış Paketi',desc:'Kış etkinliği boyunca',g:{pot:{kovucu:3},su:5,toprak:5},price:200,end:e,col:'#bfe8ff'});}
+  if((mo===12&&dy>=24)||(mo===1&&dy<=2)){const e=new Date(mo===12?y+1:y,0,3).getTime();L.push({key:'yb'+(mo===12?y:y-1),n:'Yılbaşı Mega Paketi',desc:'24 Aralık – 2 Ocak',g:{pot:{kalkan:2,miknatis:2,kovucu:2,tonik:2},qz:5,sci:2},price:400,end:e,col:'#ff8a7a'});}
+  return L;}
+function packValue(g){let v=0;for(const it of giftList(g)){const [t,k,n]=it;if(t==='pot')v+=n*(SHOPP.find(s=>s.id===k)||{v:90}).v;else if(t==='el')v+=n*13;else if(k==='sap')v+=n*16;else if(k==='qz')v+=n*33;else if(k==='sci')v+=n*65;else v+=n;}return v;}
+let shopMsg='',shopMsgT=0,shopFx=[];
+function buyItem(key,price,g,name){if(mailS.bought[key]){return;}if(!pay({c:price})){shopMsg='Yetersiz kristal!';shopMsgT=2.2;sfx.warn();return;}grantX(g);mailS.bought[key]=1;saveMail();shopMsg=TL(name)+' '+TL('alındı!');shopMsgT=2.4;sfx.power();
+  for(let i=0;i<24;i++)shopFx.push({x:W/2+rand(-120,120),y:BH/2+rand(-40,40),vx:rand(-120,120),vy:rand(-260,-60),l:1,c:Math.random()<.5?'255,211,106':'159,230,255'});}
+function openPromo(){ensureAudio();state='promo';mailS.shopDay=dayKey();saveMail();tone('triangle',600,900,.08,.05);}
+function promoNew(){return mailS.shopDay!==dayKey();}
+function drawPromo(){const w=Math.min(940,W-16),H=520,p=panel(w,H),cx=W/2,now=Date.now(),x0=p.x+20,iw=w-40;
+  txt('FIRSATLAR',cx,p.y+32,28,'#ffd36a','center',900);
+  {let X=cx-110;resIcon('crystal',X,p.y+60,.9);txt(String(avail('c')),X+12,p.y+61,15,'#fff3d6','left',800);X+=90;resIcon('sap',X,p.y+60,.8);txt(String(avail('sap')),X+12,p.y+61,14,'#fff3d6','left',800);X+=70;resIcon('qz',X,p.y+60,.8);txt(String(avail('qz')),X+12,p.y+61,14,'#fff3d6','left',800);}
+  // günlük indirimler
+  let y=p.y+84;txt('GÜNÜN İNDİRİMLERİ',x0,y+10,15,'#ffb070','left',900);txt(TL('Yenilenme')+': '+fmtClock(endOfDay()-now),x0+iw,y+10,12,'#cdb48c','right',800);
+  y+=24;const D=dailyDeals(),cw=(iw-24)/3,ch=150;
+  D.forEach((it,i)=>{const X=x0+i*(cw+12),got=!!mailS.bought[it.key],mx=X+cw/2;
+    ctx.fillStyle=got?'rgba(120,200,120,.08)':'rgba(255,255,255,.05)';rr(X,y,cw,ch,12);ctx.fill();ctx.strokeStyle=got?'rgba(140,230,140,.45)':'rgba(255,170,80,.35)';ctx.lineWidth=1.4;rr(X,y,cw,ch,12);ctx.stroke();
+    // indirim kurdelesi
+    ctx.save();ctx.beginPath();rr(X,y,cw,ch,12);ctx.clip();ctx.translate(X+cw-30,y+20);ctx.rotate(.6);ctx.fillStyle='#e8402a';ctx.fillRect(-46,-11,92,22);txt(TL('-%'+it.d),0,0,13,'#fff','center',900);ctx.restore();
+    ctx.fillStyle='rgba(255,255,255,.06)';ctx.beginPath();ctx.arc(X+38,y+44,26,0,7);ctx.fill();const gl=giftList(it.g)[0];giftIcon(gl,X+38,y+44,1.7);
+    txt(fitT(TL(it.n),cw-90,15,800),X+74,y+32,15,'#fff3d6','left',800);{const P2=gl[0]==='pot'?POTIONS.find(q=>q.id===gl[1]):null;txt(fitT(P2?TL(P2.d):'×'+gl[2]+'  '+TL(giftName(gl)),cw-86,12,700),X+74,y+52,12,'#cdb48c','left',700);}
+    // eski fiyat (üstü çizili) + yeni fiyat
+    const oy=y+86;resIcon('crystal',X+24,oy,.8);ctx.font=`700 13px ${FONT}`;const ow=ctx.measureText(String(it.v)).width;txt(String(it.v),X+36,oy+1,13,'#8a7a6a','left',700);ctx.strokeStyle='#e8402a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X+33,oy+1);ctx.lineTo(X+40+ow,oy+1);ctx.stroke();
+    resIcon('crystal',X+64+ow,oy,1);txt(String(it.price),X+78+ow,oy+1,19,'#ffd36a','left',900);
+    const ok=avail('c')>=it.price;button(X+12,y+ch-46,cw-24,36,got?'Satın alındı ✓':ok?'Satın Al':'Yetersiz kristal',!got&&ok,()=>{if(!got&&ok)buyItem(it.key,it.price,it.g,it.n);else if(!got){shopMsg='Yetersiz kristal!';shopMsgT=2;sfx.warn();}});});
+  // süreli paketler
+  y+=ch+18;txt('SÜRELİ PAKETLER',x0,y+10,15,'#ffb070','left',900);y+=24;
+  const PK=activePacks(),pw=(iw-12*(PK.length-1))/PK.length,ph=H-(y-p.y)-70;
+  PK.forEach((pk,i)=>{const X=x0+i*(pw+12),got=!!mailS.bought[pk.key],val=packValue(pk.g);
+    const g=ctx.createLinearGradient(0,y,0,y+ph);g.addColorStop(0,'rgba(255,255,255,.09)');g.addColorStop(1,'rgba(255,255,255,.03)');ctx.fillStyle=g;rr(X,y,pw,ph,12);ctx.fill();ctx.strokeStyle=got?'rgba(140,230,140,.5)':pk.col;ctx.globalAlpha=.7;ctx.lineWidth=1.6;rr(X,y,pw,ph,12);ctx.stroke();ctx.globalAlpha=1;
+    ctx.fillStyle=pk.col;ctx.globalAlpha=.18;rr(X,y,pw,26,12);ctx.fill();ctx.globalAlpha=1;
+    txt(pk.n,X+12,y+14,Math.min(14,pw/16),pk.col,'left',900);txt(fmtLeft(pk.end-now),X+pw-10,y+14,11,'#fff3d6','right',800);
+    txt(pk.desc,X+12,y+38,11,'#cdb48c','left',600);
+    const L=giftList(pk.g),per=Math.max(1,Math.floor((pw-16)/58));L.forEach((it,j)=>{const cxi=X+14+(j%per)*58+16,cyi=y+64+Math.floor(j/per)*30;giftIcon(it,cxi,cyi,.9);txt('×'+it[2],cxi+12,cyi+1,12,'#fff3d6','left',800);});
+    const by=y+ph-44;txt(TL('Değeri')+': '+val,X+12,by-12,11,'#8a7a6a','left',700);
+    resIcon('crystal',X+20,by+16,1);txt(String(pk.price),X+34,by+17,18,'#ffd36a','left',900);
+    const ok=avail('c')>=pk.price,bw=Math.min(140,pw-100);button(X+pw-bw-10,by,bw,34,got?'Satın alındı ✓':ok?'Satın Al':'Yetersiz',!got&&ok,()=>{if(!got&&ok)buyItem(pk.key,pk.price,pk.g,pk.n);else if(!got){shopMsg='Yetersiz kristal!';shopMsgT=2;sfx.warn();}});});
+  if(shopMsgT>0){shopMsgT-=1/60;ctx.globalAlpha=Math.min(1,shopMsgT*2);txt(shopMsg,cx,p.y+96,15,shopMsg.includes('Yetersiz')||shopMsg.includes('Not enough')?'#ff7a5a':'#b9e39a','center',800);ctx.globalAlpha=1;}
+  for(const f of shopFx){f.x+=f.vx/60;f.y+=f.vy/60;f.vy+=500/60;f.l-=1/60;ctx.globalAlpha=Math.max(0,f.l);ctx.fillStyle=`rgb(${f.c})`;ctx.beginPath();ctx.arc(f.x,f.y,3,0,7);ctx.fill();}ctx.globalAlpha=1;shopFx=shopFx.filter(f=>f.l>0);
+  button(cx-200,p.y+H-52,180,40,touch?'Posta':'Posta (E)',false,openMail);
+  button(cx+20,p.y+H-52,180,40,touch?'Geri':'Geri (Esc)',true,goMenu);}
+/* ---- mektuplar ---- */
+const MAILS=[
+  {id:'yb',o:90,cond:()=>SEASON.yilbasi,from:'Etkinlik Masası',ic:'event',d:'24 Ara',t:'Mutlu yıllar, kaşif!',b:'Yılbaşı geldi! Kristaller hediye kutusuna dönüştü ve Fırsatlar\'da Yılbaşı Mega Paketi seni bekliyor. Bu da BURG.L\'den küçük bir hediye.',g:{c:200,qz:3,sci:1}},
+  {id:'kis',o:80,cond:()=>SEASON.s==='kis',from:'Etkinlik Masası',ic:'event',d:'1 Ara',t:'Kış etkinliği başladı!',b:'Termitler örgü atkılarını taktı, zemin karla kaplandı. Bu mevsim tek koşuda 500 m yaparak Kardan Kaşif kostümünü kap! Fırsatlar\'da Kış Paketi de var.',g:{c:80,su:3}},
+  {id:'v49',o:70,from:'BURG.L Güncelleme',ic:'news',d:'6 Ara',t:'v4.9 yayında!',b:'Yenilikler: detaylı engeller ve düşmanlar, sinematik Skritch girişi, animasyonlu paneller, örgü kış atkısı, yeniden yapılan desenli sunak, posta kutusu ve fırsatlar. Teşekkür hediyen ekte!',g:{c:60,sap:3}},
+  {id:'vlog',o:62,from:'BURG.L Stüdyo',ic:'video',d:'5 Ara',vid:'GELİŞTİRİCİ GÜNLÜĞÜ #1',t:'Yeni video: Geliştirici Günlüğü #1',b:'BURG.L, oyunun laboratuvarına seni götürüyor: botlar nasıl düşünüyor, binekler nasıl zıplıyor ve en önemlisi... gizli burger sosu. İzlediğin için minik bir hediye!',g:{sci:1}},
+  {id:'fragman',o:60,from:'BURG.L Stüdyo',ic:'video',d:'5 Ara',vid:'RESMİ FRAGMAN',t:'Yeni video: Resmi Fragman',b:'Termit Kaçışı fragmanı yayınlandı! Sürüden kaçış, boss savaşları, binekler... ve en sonda yarım saniyelik gizli bir sürpriz. Gözünü kırpma!',g:{qz:2}},
+  {id:'v47',o:50,from:'BURG.L Güncelleme',ic:'news',d:'6 Ara',t:'v4.7: Böceklere kıyafet',b:'Artık böcek kostümleri de tişört, pantolon, ayakkabı ve sırt eşyası giyebiliyor. Örümceğe 8 ayakkabı düştü!',g:{c:40}},
+  {id:'hosgeldin',o:10,from:'BURG.L',ic:'burgl',d:'',t:'Posta kutusuna hoş geldin!',b:'Merhaba Kral Karınca! B-ben BURG.L. Buraya güncellemeler, etkinlikler, yeni videolar ve fırsatlar gelecek. Hediyeli mektuplarda "Hediyeyi Al" düğmesine basmayı unutma!',g:{c:100}}];
+function mailList(){const L=MAILS.filter(m=>!m.cond||m.cond());const dk=dayKey(),D=dailyDeals();
+  L.push({id:'firsat'+dk,o:100,from:'BURG.L Pazarı',ic:'promo',d:'Bugün',t:'Günün fırsatları geldi!',b:TL('Bugünün indirimleri')+': '+D.map(x=>TL(x.n)+' ('+TL('-%'+x.d)+')').join(', ')+'. '+TL('Gece yarısı yenilenir, kaçırma!'),act:'promo'});
+  for(const pk of activePacks())L.push({id:'paket'+pk.key,o:95,from:'BURG.L Pazarı',ic:'promo',d:'Süreli',t:TL(pk.n)+' '+TL('satışta!'),b:TL(pk.desc)+'. '+TL('Değeri')+' '+packValue(pk.g)+', '+TL('fiyatı sadece')+' '+pk.price+' '+TL('kristal')+'. '+fmtLeft(pk.end-Date.now())+'.',act:'promo'});
+  return L.sort((a,b)=>b.o-a.o);}
+function mailUnread(){return mailList().filter(m=>!mailS.read[m.id]||(m.g&&!mailS.claimed[m.id])).length;}
+let mailSel=0,mailScroll=0,mailMsg='',mailMsgT=0;
+function openMail(){ensureAudio();state='mail';mailSel=0;mailScroll=0;const L=mailList();if(L[0]){mailS.read[L[0].id]=1;saveMail();}tone('triangle',700,1000,.08,.05);}
+function claimMail(m){if(!m.g||mailS.claimed[m.id])return false;grantX(m.g);mailS.claimed[m.id]=1;mailS.read[m.id]=1;saveMail();return true;}
+function mailIcon(ic,x,y,s){ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+  if(ic==='burgl'){burgerIcon(0,1,1.1);}
+  else if(ic==='video'){ctx.fillStyle='#2a2a30';rr(-11,-5,22,14,2);ctx.fill();ctx.save();ctx.translate(-11,-5);ctx.rotate(-.28);ctx.fillStyle='#2a2a30';ctx.fillRect(0,-5,22,5);ctx.fillStyle='#ffd36a';for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(2+i*5.5,-5);ctx.lineTo(5+i*5.5,-5);ctx.lineTo(3+i*5.5,0);ctx.lineTo(0+i*5.5,0);ctx.closePath();ctx.fill();}ctx.restore();ctx.fillStyle='#ffd36a';ctx.beginPath();ctx.moveTo(-2.5,-1);ctx.lineTo(4,2.5);ctx.lineTo(-2.5,6);ctx.closePath();ctx.fill();}
+  else if(ic==='promo'){ctx.fillStyle='#ffd36a';ctx.beginPath();ctx.moveTo(-10,-6);ctx.lineTo(3,-6);ctx.lineTo(11,0);ctx.lineTo(3,6);ctx.lineTo(-10,6);ctx.closePath();ctx.fill();ctx.fillStyle='#7a3a0a';ctx.beginPath();ctx.arc(4,0,1.6,0,7);ctx.fill();ctx.font=`900 8px ${FONT}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('%',-3,.5);}
+  else if(ic==='event'){ctx.fillStyle='#bfe8ff';for(let i=0;i<6;i++){ctx.save();ctx.rotate(i*Math.PI/3);ctx.fillRect(-1,-10,2,20);ctx.fillRect(-4,-8,8,1.6);ctx.restore();}}
+  else{ctx.fillStyle='#9fe6ff';rr(-10,-8,20,16,3);ctx.fill();ctx.fillStyle='#24506a';for(let i=0;i<3;i++)ctx.fillRect(-7,-4+i*4,i?14:9,1.8);}
+  ctx.restore();}
+function wrapL(t,x,y,maxW,size,col,lh,maxLines){ctx.font=`600 ${size}px ${FONT}`;const ws=t.split(' ');let line='',n=0;for(const w of ws){const tt=line?line+' '+w:w;if(ctx.measureText(tt).width>maxW&&line){txt(line,x,y+n*lh,size,col,'left',600);n++;line=w;if(maxLines&&n>=maxLines)return n;}else line=tt;}if(line){txt(line,x,y+n*lh,size,col,'left',600);n++;}return n;}
+function drawMail(){const w=Math.min(940,W-16),H=520,p=panel(w,H),cx=W/2,L=mailList(),un=mailUnread();
+  txt('POSTA KUTUSU',cx,p.y+32,28,'#ffd36a','center',900);txt(un?TL(un+' okunmamış / alınmamış'):TL('Hepsi okundu'),cx,p.y+60,13,un?'#ffb070':'#b9e39a','center',800);
+  const lx=p.x+18,lw=Math.min(340,w*.38),ly=p.y+80,rh=52,vis=Math.floor((H-160)/rh);mailScroll=clamp(mailScroll,0,Math.max(0,L.length-vis));mailSel=clamp(mailSel,0,L.length-1);
+  for(let i=0;i<vis&&i+mailScroll<L.length;i++){const k=i+mailScroll,m=L[k],y=ly+i*rh,sel=k===mailSel,unread=!mailS.read[m.id],gift=m.g&&!mailS.claimed[m.id];
+    ctx.fillStyle=sel?'rgba(255,211,106,.16)':'rgba(255,255,255,.05)';rr(lx,y,lw,rh-6,10);ctx.fill();if(sel){ctx.strokeStyle='#ffd36a';ctx.lineWidth=2;rr(lx,y,lw,rh-6,10);ctx.stroke();}
+    ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.arc(lx+24,y+23,16,0,7);ctx.fill();mailIcon(m.ic,lx+24,y+23,1);
+    txt(fitT(TL(m.t),lw-90,13,unread?900:700),lx+48,y+15,13,unread?'#fff3d6':'#cdb48c','left',unread?900:700);txt(fitT(TL(m.from),lw-120,11,600),lx+48,y+33,11,'#9a8a7a','left',600);
+    if(m.d)txt(TL(m.d),lx+lw-12,y+33,10,'#8a7a6a','right',700);
+    if(unread){ctx.fillStyle='#ff5a3a';ctx.beginPath();ctx.arc(lx+lw-12,y+13,5,0,7);ctx.fill();}
+    if(gift){ctx.save();ctx.translate(lx+lw-32,y+14);ctx.fillStyle='#e8402a';rr(-7,-5,14,11,2);ctx.fill();ctx.fillStyle='#ffd36a';ctx.fillRect(-1.2,-5,2.4,11);ctx.fillRect(-7,-1,14,2.2);ctx.restore();}
+    btns.push({x:lx,y,w:lw,h:rh-6,fn:()=>{mailSel=k;mailS.read[m.id]=1;saveMail();tone('triangle',650,800,.04,.04);}});}
+  if(L.length>vis){button(lx,ly+vis*rh,lw/2-4,30,'▲',false,()=>{mailScroll=Math.max(0,mailScroll-1);});button(lx+lw/2+4,ly+vis*rh,lw/2-4,30,'▼',false,()=>{mailScroll=Math.min(L.length-vis,mailScroll+1);});}
+  // okuma bölmesi
+  const m=L[mailSel],rx=lx+lw+16,rw=p.x+w-18-rx,ry=ly;ctx.fillStyle='rgba(0,0,0,.22)';rr(rx,ry,rw,H-158,12);ctx.fill();
+  if(m){let y=ry+22;mailIcon(m.ic,rx+24,y+4,1.3);txt(TL(m.from)+(m.d?'  •  '+TL(m.d):''),rx+46,y+5,12,'#cdb48c','left',700);y+=34;
+    const tl=TL(m.t);txt(fitT(tl,rw-30,19,900),rx+16,y,19,'#ffd36a','left',900);y+=24;ctx.fillStyle='rgba(255,211,106,.25)';ctx.fillRect(rx+16,y,rw-32,1.5);y+=20;
+    if(m.vid){const vw=Math.min(rw-32,300),vh=vw*.42;const g=ctx.createLinearGradient(rx+16,y,rx+16+vw,y+vh);g.addColorStop(0,'#2a1406');g.addColorStop(1,'#5a2a10');ctx.fillStyle=g;rr(rx+16,y,vw,vh,10);ctx.fill();
+      ctx.save();ctx.beginPath();rr(rx+16,y,vw,vh,10);ctx.clip();ctx.globalAlpha=.55;drawTermite(rx+16+vw*.25,y+vh*.85,1,'soldier',time*10,.8,false);drawTermite(rx+16+vw*.45,y+vh*.88,1,'worker',time*10+1,.6,false);ctx.globalAlpha=1;ctx.restore();
+      ctx.fillStyle='rgba(0,0,0,.45)';ctx.beginPath();ctx.arc(rx+16+vw/2,y+vh/2,20,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(rx+16+vw/2-6,y+vh/2-10);ctx.lineTo(rx+16+vw/2+11,y+vh/2);ctx.lineTo(rx+16+vw/2-6,y+vh/2+10);ctx.closePath();ctx.fill();
+      txt(m.vid,rx+26,y+14,11,'#ffd36a','left',900);txt('YAYINDA',rx+16+vw-10,y+14,10,'#ff7a5a','right',900);y+=vh+14;}
+    const n=wrapL(TL(m.b),rx+16,y+8,rw-32,14,'#fff3d6',21,m.vid?4:8);y+=n*21+14;
+    if(m.g){const got=!!mailS.claimed[m.id],gy=ry+H-158-70;ctx.fillStyle=got?'rgba(120,200,120,.08)':'rgba(255,211,106,.08)';rr(rx+12,gy-12,rw-24,58,10);ctx.fill();
+      txt(got?'Hediye alındı':'Ekteki hediye',rx+24,gy+4,12,got?'#b9e39a':'#ffd36a','left',900);ctx.globalAlpha=got?.45:1;giftChips(m.g,rx+24+(rw-200)/2+30,gy+28,.9);ctx.globalAlpha=1;
+      button(rx+rw-160,gy-4,140,40,got?'Alındı ✓':'Hediyeyi Al',!got,()=>{if(claimMail(m)){mailMsg='Hediye alındı!';mailMsgT=2;sfx.power();for(let i=0;i<20;i++)shopFx.push({x:rx+rw-90,y:gy+16,vx:rand(-140,140),vy:rand(-260,-60),l:1,c:'255,211,106'});}});}
+    if(m.act==='promo')button(rx+16,ry+H-158-56,200,40,touch?'Fırsatlara Git':'Fırsatlara Git (F)',true,openPromo);}
+  for(const f of shopFx){f.x+=f.vx/60;f.y+=f.vy/60;f.vy+=500/60;f.l-=1/60;ctx.globalAlpha=Math.max(0,f.l);ctx.fillStyle=`rgb(${f.c})`;ctx.beginPath();ctx.arc(f.x,f.y,3,0,7);ctx.fill();}ctx.globalAlpha=1;shopFx=shopFx.filter(f=>f.l>0);
+  if(mailMsgT>0){mailMsgT-=1/60;ctx.globalAlpha=Math.min(1,mailMsgT*2);txt(mailMsg,cx,p.y+H-74,15,'#b9e39a','center',800);ctx.globalAlpha=1;}
+  const pend=L.filter(q=>q.g&&!mailS.claimed[q.id]);
+  button(cx-290,p.y+H-52,180,40,'Tümünü Al',pend.length>0,()=>{let n=0;for(const q of pend)if(claimMail(q))n++;for(const q of L)mailS.read[q.id]=1;saveMail();if(n){mailMsg=TL(n+' hediye alındı!');mailMsgT=2.2;sfx.power();}});
+  button(cx-90,p.y+H-52,180,40,touch?'Fırsatlar':'Fırsatlar (F)',false,openPromo);
+  button(cx+110,p.y+H-52,180,40,touch?'Geri':'Geri (Esc)',true,goMenu);}
+/* ---- menü simgeleri ---- */
+function mailboxIcon(x,y,s,flag){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.fillStyle='#5a3a1a';ctx.fillRect(-2,6,4,14);
+  const g=ctx.createLinearGradient(0,-12,0,8);g.addColorStop(0,'#5fa8e8');g.addColorStop(1,'#2a5a9a');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(-13,8);ctx.lineTo(-13,-4);ctx.arc(0,-4,13,Math.PI,0);ctx.lineTo(13,8);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='#1a3a6a';ctx.lineWidth=1.4;ctx.stroke();ctx.fillStyle='#1a2a4a';rr(-9,-3,18,5,2);ctx.fill();
+  ctx.save();ctx.translate(13,-2);ctx.rotate(flag?-1.35:0);ctx.fillStyle='#5a3a1a';ctx.fillRect(0,-1,2,12);ctx.fillStyle=flag?'#e8402a':'#8a6a4a';ctx.fillRect(0,9,7,5);ctx.restore();ctx.restore();}
+function promoIcon(x,y,s){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.rotate(-.25);const g=ctx.createLinearGradient(-14,-9,14,9);g.addColorStop(0,'#ffe49a');g.addColorStop(1,'#f2a93a');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(-14,-9);ctx.lineTo(6,-9);ctx.lineTo(15,0);ctx.lineTo(6,9);ctx.lineTo(-14,9);ctx.closePath();ctx.fill();ctx.strokeStyle='#9a5a14';ctx.lineWidth=1.4;ctx.stroke();
+  ctx.fillStyle='#5a2a08';ctx.beginPath();ctx.arc(7,0,2,0,7);ctx.fill();ctx.font=`900 12px ${FONT}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('%',-4,1);ctx.restore();}
+const _dm48e=drawMenu;drawMenu=function(){const r=_dm48e.apply(this,arguments);
+  const LB=214,w=Math.min(560,W-LB-16),cx=W-LB>=w+40?Math.max(W/2,LB+w/2+8):LB+(W-LB)/2,px=cx-w/2,py=BH/2-210;
+  const un=mailUnread(),mx=px+w-40,my=py+362,fx=px+w-104;
+  const bob=un?Math.sin(time*5)*1.5:0;mailboxIcon(mx,my-4+bob,1.05,un>0);btns.push({x:mx-26,y:my-30,w:52,h:58,fn:openMail});
+  if(un){ctx.fillStyle='#ff3a2a';ctx.beginPath();ctx.arc(mx+16,my-22,8,0,7);ctx.fill();txt(String(un),mx+16,my-21.5,10,'#fff','center',900);}
+  txt(touch?'Posta':'Posta (E)',mx,my+32,10,'#ffd36a','center',800);
+  const pn=promoNew(),sc=1+(pn?Math.sin(time*6)*.06:0);promoIcon(fx,my-2,sc);btns.push({x:fx-26,y:my-28,w:52,h:56,fn:openPromo});
+  if(pn){ctx.fillStyle='#ff3a2a';ctx.beginPath();ctx.arc(fx+16,my-20,7,0,7);ctx.fill();txt('!',fx+16,my-19.5,10,'#fff','center',900);}
+  txt(touch?'Fırsatlar':'Fırsatlar (F)',fx,my+32,10,'#ffd36a','center',800);
+  return r;};
+addEventListener('keydown',e=>{if(e.repeat)return;
+  if(state==='menu'&&e.code==='KeyE'){e.stopImmediatePropagation();openMail();return;}
+  if(state==='menu'&&e.code==='KeyF'){e.stopImmediatePropagation();openPromo();return;}
+  if(state==='mail'&&e.code==='KeyF'){e.stopImmediatePropagation();openPromo();return;}
+  if(state==='promo'&&e.code==='KeyE'){e.stopImmediatePropagation();openMail();return;}
+  if((state==='mail'||state==='promo')&&e.code==='Escape'){e.stopImmediatePropagation();goMenu();return;}
+  if(state==='mail'&&(e.code==='ArrowDown'||e.code==='ArrowUp')){e.stopImmediatePropagation();const L=mailList();mailSel=clamp(mailSel+(e.code==='ArrowDown'?1:-1),0,L.length-1);mailS.read[L[mailSel].id]=1;saveMail();if(mailSel<mailScroll)mailScroll=mailSel;if(mailSel>=mailScroll+6)mailScroll=mailSel-5;return;}
+  if((state==='mail'||state==='promo')&&(e.code==='Space'||e.code==='ArrowUp'||e.code==='ArrowDown'||e.code==='Enter')){e.stopImmediatePropagation();e.preventDefault&&e.preventDefault();}},true);
+Object.assign(I18N.en,{'FIRSATLAR':'DEALS','GÜNÜN İNDİRİMLERİ':"TODAY'S DISCOUNTS",'Yenilenme':'Resets in','SÜRELİ PAKETLER':'LIMITED-TIME BUNDLES','Satın Al':'Buy','Alındı ✓':'Claimed ✓','Satın alındı ✓':'Purchased ✓','-%{n}':'-{n}%','{n} Ara':'Dec {n}','Yetersiz kristal':'Not enough crystals','Yetersiz kristal!':'Not enough crystals!','Yetersiz':'Not enough','alındı!':'purchased!','Değeri':'Value',
+ 'Kalkan İksiri':'Shield Potion','Mıknatıs İksiri':'Magnet Potion','Sürü Kovucu':'Swarm Repellent','Bilim Toniği':'Science Tonic','Su Şişesi':'Water Flask','Yaşam Özü':'Life Essence','Toprak Kesesi':'Soil Pouch','Enerji Hücresi':'Energy Cell','Özsu Damlası':'Sap Drop','Kuvars Kesesi':'Quartz Pouch','Ham Bilim Küresi':'Raw Science Orb','Kristal':'Crystal',
+ 'Haftalık Bilim Paketi':'Weekly Science Bundle','Her hafta yenilenir':'Renews every week','Hafta Sonu Koşu Paketi':'Weekend Run Bundle','Sadece cumartesi ve pazar':'Saturday and Sunday only','Kış Paketi':'Winter Bundle','Kış etkinliği boyunca':'During the winter event','Yılbaşı Mega Paketi':'New Year Mega Bundle','24 Aralık – 2 Ocak':'December 24 – January 2',
+ '{n}g {n}sa kaldı':'{n}d {n}h left','{n}sa {n}dk kaldı':'{n}h {n}m left','{n}dk kaldı':'{n}m left',
+ 'POSTA KUTUSU':'MAILBOX','{n} okunmamış / alınmamış':'{n} unread / unclaimed','Hepsi okundu':'All caught up','Ekteki hediye':'Attached gift','Hediye alındı':'Gift claimed','Hediye alındı!':'Gift claimed!','Hediyeyi Al':'Claim Gift','Tümünü Al':'Claim All','{n} hediye alındı!':'{n} gifts claimed!','Fırsatlara Git':'Go to Deals','Fırsatlara Git (F)':'Go to Deals (F)','Fırsatlar':'Deals','Fırsatlar (F)':'Deals (F)','Posta':'Mail','Posta (E)':'Mail (E)','YAYINDA':'OUT NOW','Bugün':'Today','Süreli':'Limited',
+ 'Etkinlik Masası':'Events Desk','BURG.L Güncelleme':'BURG.L Updates','BURG.L Stüdyo':'BURG.L Studio','BURG.L Pazarı':'BURG.L Market',
+ 'Mutlu yıllar, kaşif!':'Happy New Year, explorer!','Yılbaşı geldi! Kristaller hediye kutusuna dönüştü ve Fırsatlar\'da Yılbaşı Mega Paketi seni bekliyor. Bu da BURG.L\'den küçük bir hediye.':"New Year is here! Crystals have turned into gift boxes and the New Year Mega Bundle is waiting in Deals. Here's a small gift from BURG.L.",
+ 'Kış etkinliği başladı!':'The winter event has begun!','Termitler örgü atkılarını taktı, zemin karla kaplandı. Bu mevsim tek koşuda 500 m yaparak Kardan Kaşif kostümünü kap! Fırsatlar\'da Kış Paketi de var.':'The termites put on their knitted scarves and the ground is covered in snow. Run 500 m in a single run this season to grab the Snow Explorer costume! There\'s a Winter Bundle in Deals too.',
+ 'v4.9 yayında!':'v4.9 is out!','Yenilikler: detaylı engeller ve düşmanlar, sinematik Skritch girişi, animasyonlu paneller, örgü kış atkısı, yeniden yapılan desenli sunak, posta kutusu ve fırsatlar. Teşekkür hediyen ekte!':"What's new: detailed obstacles and enemies, a cinematic Skritch entrance, animated panels, knitted winter scarves, a rebuilt patterned altar, the mailbox and deals. Your thank-you gift is attached!",
+ 'Yeni video: Geliştirici Günlüğü #1':'New video: Developer Diary #1','GELİŞTİRİCİ GÜNLÜĞÜ #1':'DEVELOPER DIARY #1','BURG.L, oyunun laboratuvarına seni götürüyor: botlar nasıl düşünüyor, binekler nasıl zıplıyor ve en önemlisi... gizli burger sosu. İzlediğin için minik bir hediye!':"BURG.L takes you into the game's lab: how the bots think, how the mounts jump and, most importantly... the secret burger sauce. A tiny gift for watching!",
+ 'Yeni video: Resmi Fragman':'New video: Official Trailer','RESMİ FRAGMAN':'OFFICIAL TRAILER','Termit Kaçışı fragmanı yayınlandı! Sürüden kaçış, boss savaşları, binekler... ve en sonda yarım saniyelik gizli bir sürpriz. Gözünü kırpma!':"The Termite Escape trailer is out! Fleeing the swarm, boss fights, mounts... and a half-second secret surprise at the very end. Don't blink!",
+ 'v4.7: Böceklere kıyafet':'v4.7: Clothes for bugs','Artık böcek kostümleri de tişört, pantolon, ayakkabı ve sırt eşyası giyebiliyor. Örümceğe 8 ayakkabı düştü!':'Bug costumes can now wear shirts, pants, shoes and back items too. The spider got 8 shoes!',
+ 'Posta kutusuna hoş geldin!':'Welcome to your mailbox!','Merhaba Kral Karınca! B-ben BURG.L. Buraya güncellemeler, etkinlikler, yeni videolar ve fırsatlar gelecek. Hediyeli mektuplarda "Hediyeyi Al" düğmesine basmayı unutma!':'Hello, Ant King! I-I\'m BURG.L. Updates, events, new videos and deals will arrive here. Don\'t forget to press "Claim Gift" on letters with gifts!',
+ 'Günün fırsatları geldi!':"Today's deals are here!",'Bugünün indirimleri':"Today's discounts",'Gece yarısı yenilenir, kaçırma!':"They reset at midnight, don't miss out!",'satışta!':'on sale!','fiyatı sadece':'price only','kristal':'crystals'});
+try{TLC.clear();}catch(e){}
+
 /* ---------- HUD & screens ---------- */
 function txt(t,x,y,size,col,align,wt){t=TL(t);ctx.font=`${wt||800} ${size}px ${FONT}`;ctx.textAlign=align||'left';ctx.textBaseline='middle';ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillText(t,x+2,y+2);ctx.fillStyle=col;ctx.fillText(t,x,y);}
 function crystalIcon(x,y){ctx.fillStyle='#8fd3ff';ctx.beginPath();ctx.moveTo(x,y-8);ctx.lineTo(x+8,y);ctx.lineTo(x,y+8);ctx.lineTo(x-8,y);ctx.closePath();ctx.fill();ctx.fillStyle='#e6a8ff';ctx.beginPath();ctx.moveTo(x,y-4);ctx.lineTo(x+4,y);ctx.lineTo(x,y+4);ctx.lineTo(x-4,y);ctx.closePath();ctx.fill();}
@@ -5749,7 +5912,7 @@ function drawMenu(){
   {const Sn=SEAS[SEASON.s];txt(Sn.ic+' '+Sn.n+(SEASON.yilbasi?' • YILBAŞI':SEASON.cadilar?' • CADILAR':''),p.x+16,p.y+22,12,Sn.c,'left',900);}
   txt('Zorluk: '+DIFF_N[SET.diff],p.x+w-16,p.y+22,12,DIFF_C[SET.diff],'right',900);
   const pul=.7+.3*Math.sin(time*5);ctx.globalAlpha=pul;txt(touch?'BAŞLAMAK İÇİN DOKUN':'BAŞLAMAK İÇİN BOŞLUK',cx,p.y+380,20,'#ffd36a','center',900);ctx.globalAlpha=1;
-  txt('v4.8  •  YENİ: Detaylı engeller, sinematik Skritch girişi, animasyonlu paneller, örgü kış atkısı',cx,p.y+406,Math.min(12,w/50),'#9fe6ff','center',700);
+  txt('v4.9  •  YENİ: Posta kutusu (E) ve Fırsatlar (F): günlük indirimler, süreli paketler!',cx,p.y+406,Math.min(12,w/50),'#9fe6ff','center',700);
   if(extOK)txt(EXT_CREDIT,cx,VH-offY-14,12,'#cdb48c','center',600);
   const K=SKINS[skin],sy=p.y+282;
   ctx.fillStyle='rgba(255,255,255,.07)';rr(cx-150,sy-24,300,48,14);ctx.fill();
@@ -6206,7 +6369,7 @@ function render(){
   if(flash>0){ctx.fillStyle=`rgba(${flashCol},${flash*.5})`;ctx.fillRect(0,top,W,hgt);}
   drawDrop();
   drawCave();
-  if(state!=='menu'&&state!=='hats'&&state!=='botsel'&&state!=='botres'&&state!=='lobby'&&state!=='code'&&state!=='achs'&&state!=='wait'&&state!=='lab'&&state!=='quests'&&state!=='info'&&state!=='victory'&&state!=='settings'&&state!=='stats'&&state!=='credits'&&state!=='wheel'&&state!=='mini'&&state!=='keys')drawHUD();
+  if(state!=='menu'&&state!=='hats'&&state!=='botsel'&&state!=='botres'&&state!=='lobby'&&state!=='code'&&state!=='achs'&&state!=='wait'&&state!=='lab'&&state!=='quests'&&state!=='info'&&state!=='victory'&&state!=='settings'&&state!=='stats'&&state!=='credits'&&state!=='wheel'&&state!=='mini'&&state!=='keys'&&state!=='mail'&&state!=='promo')drawHUD();
   if(state==='countdown'){const c=Math.ceil((mp.startAt-Date.now())/1000);txt(c>0?String(c):'KOŞ!',W/2,BH*.36,96,'#ffd36a','center',900);txt('Yarış başlıyor...',W/2,BH*.36+64,18,'#fff3d6','center',700);}
   if(banner&&state==='play'&&!(cave&&cave.t>1&&cave.t<2.9)){const a=clamp(banner.l,0,1);ctx.globalAlpha=a;const sc=1+Math.max(0,banner.l-1.9)*1.5;
     ctx.save();ctx.translate(W/2,BH*.34);ctx.scale(sc,sc);txt(banner.t,0,0,46,'#ffd36a','center',900);txt(banner.sub,0,38,17,'#fff3d6','center',600);ctx.restore();ctx.globalAlpha=1;}
@@ -6215,6 +6378,8 @@ function render(){
   if(state==='wait')drawWait();
   if(state==='code')drawCode();
   if(state==='achs')drawAchs();
+  if(state==='mail')drawMail();
+  if(state==='promo')drawPromo();
   if(state==='lab')drawLab();
   if(state==='hats')drawHats();
   if(state==='botsel')drawBotSel();
