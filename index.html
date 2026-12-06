@@ -3957,7 +3957,7 @@ function drawLabMounts(x0,cy,iw,ch0){const cw=(iw-30)/4,ch=ch0-26;
     if(own)button(X+14,cy+ch-52,cw-28,38,'Açık ✓',true,()=>{});
     else{costChips(M.cost,mx,cy+ch-70);button(X+14,cy+ch-44,cw-28,34,'Evcilleştir',canPay(M.cost),()=>{if(!pay(M.cost)){labSay('Element yetmiyor!');sfx.warn&&sfx.warn();return;}lab.mounts.push(k);saveLab();labSay(M.n+' evcilleştirildi! 🐾');sfx.ach();});}});
   if(labMsgT<=0)txt('Binekler koşuda eyer olarak çıkar. Evcilleştirdiklerin karşına çıkar.',x0+iw/2,cy+ch+14,12,'#b9e39a','center',600);}
-Object.assign(I18N.en,{'v4.2  •  YENİ: Botlar artık binek kapıyor, platformlara zıplıyor, sollama yapıyor!':'v4.2  •  NEW: Bots now grab mounts, jump on platforms and overtake!','Çekirge':'Grasshopper','Bok Böceği':'Dung Beetle','Yusufçuk':'Dragonfly','Solucan':'Earthworm','ÇEKİRGE!':'GRASSHOPPER!','BOK BÖCEĞİ!':'DUNG BEETLE!','YUSUFÇUK!':'DRAGONFLY!','SOLUCAN!':'EARTHWORM!',
+Object.assign(I18N.en,{'v4.3  •  YENİ: Botların dili çözüldü! Laf atıyor, kızıyor, araziye tepki veriyor!':'v4.3  •  NEW: Bots talk! They tease, get angry and react to the terrain!','Çekirge':'Grasshopper','Bok Böceği':'Dung Beetle','Yusufçuk':'Dragonfly','Solucan':'Earthworm','ÇEKİRGE!':'GRASSHOPPER!','BOK BÖCEĞİ!':'DUNG BEETLE!','YUSUFÇUK!':'DRAGONFLY!','SOLUCAN!':'EARTHWORM!',
   'Dev zıplama  •  havada basılı tut: süzül':'Giant jumps  •  hold in the air: glide','Önündeki dev top yoldaki her şeyi ezer':'Its giant ball crushes everything in the way','Zıplamayı basılı tut: uç  •  suda oksijen bitmez':'Hold jump: fly  •  no oxygen loss in water','Aşağı tuşu: toprağa dal, engellerin altından geç':'Down: burrow underground, pass under obstacles',
   'BİNEKLER':'MOUNTS','Evcilleştir':'Tame','Açık ✓':'Unlocked ✓','Bindin ✓':'Ridden ✓','Henüz binmedin':'Not ridden yet','Binekler koşuda eyer olarak çıkar. Evcilleştirdiklerin karşına çıkar.':'Mounts appear as saddles during runs. Tamed mounts can show up.',
   'Bineğin kaçtı!':'Your mount ran away!','Binek yoruldu!':'Your mount got tired!','Kuzen buluşması! +50':'Cousin reunion! +50','TOP! +20':'BALL! +20','Toprak enerjisi bitti!':'Out of burrow energy!','evcilleştirildi! 🐾':'tamed! 🐾','Element yetmiyor!':'Not enough elements!',
@@ -4100,7 +4100,7 @@ function botUpdate(dt,dx){const R=botRace;if(!R||R.done)return;R.t+=dt;
       if(o.t==='bomber')explode(o);}
     if(b.sd<=0){b.place=botAlive().length+(state==='play'?1:0);b.out=true;sfx.warn();float(clamp(b.x,60,W-60),b.y-90,TL(b.D.n).toLocaleUpperCase(SET.lang==='tr'?'tr-TR':undefined)+' '+TL('YAKALANDI!'),'255,120,90');botSay(b,'out');
       burst(b.x,b.y-30,30,'200,120,60',360,500,5,.8);shake=Math.max(shake,8);if(!botAlive().length&&state==='play')botFinish(1);}
-    if(!b.passed&&b.x>P.x+30&&b.sd>swarm.dist+8){b.passed=1;botSay(b,'pass');}if(b.x<P.x-20)b.passed=0;
+    if(!b.passed&&b.x>P.x+30&&b.sd>swarm.dist+8){b.passed=1;}if(b.x<P.x-20)b.passed=0;
     if(Math.random()<.4*dt*60&&b.D.snail&&b.on)parts.push({x:b.x-16,y:b.y-1,vx:-60,vy:0,g:0,s:rand(2,3.5),l:.8,m:.8,c:'200,230,170'});}
   // itişme
   const all=[{p:1,x:P.x,y:P.y,get vy(){return P.vy},sl:P.slide>0&&P.onGround}].concat(R.bots.filter(b=>!b.out).map(b=>({b,x:b.x,y:b.y,vy:b.vy,sl:b.sl>0})));
@@ -4649,7 +4649,7 @@ function botPlatTop(o,x){if(o.dead)return null;if(o.t==='ramp')return null;if(o.
 function botSeat(b){return b.mount?MOUNTS[b.mount.k].seat:0;}
 function botTakeHit(b,o){if(b.inv>0)return;if(b.shield>0||b.turbo>0){smash(o);return;}
   if(b.mount){const k=b.mount.k;b.mount=null;b.inv=1;mFlee.push({k,x:b.x,y:b.y,vx:-60,vy:-420,t:0,rot:0});smash(o);float(b.x,b.y-90,TL(b.D.n)+': '+TL('Bineğin kaçtı!'),'255,200,140');return;}
-  b.inv=1.1;b.sm=.5;b.sd-=24;burst(b.x,b.y-30,14,'255,140,90',260,300,4,.5);noise(.12,.06,700);botSay(b,'hit');if(o.t==='bomber')explode(o);}
+  b.inv=1.1;b.sm=.5;b.sd-=b.sd<35?12:17;burst(b.x,b.y-30,14,'255,140,90',260,300,4,.5);noise(.12,.06,700);botSay(b,'hit');if(o.t==='bomber')explode(o);}
 botUpdate=function(dt,dx){const R=botRace;if(!R||R.done)return;R.t+=dt;
   if(Math.floor(R.t/40)>R.press){R.press=Math.floor(R.t/40);showBanner('SÜRÜ HIZLANIYOR!','Yarış kızışıyor: '+(R.press+1)+'. tur');sfx.warn();}
   const pr=dt*Math.min(9,R.press*2.2+R.t*.012);swarm.dist-=pr*(P.turbo>0?0:1);
@@ -4662,10 +4662,10 @@ botUpdate=function(dt,dx){const R=botRace;if(!R||R.done)return;R.t+=dt;
     let ahead=null;for(const r of runners){if(r.b===b)continue;const d=r.sd-b.sd;if(d>0&&d<10&&(!ahead||d<ahead.d))ahead={r,d};}
     if(ahead&&b.atk<=0&&b.atkCD<=0&&Math.random()<dt*(.4+b.D.skill*.6)){b.atk=rand(1.8,2.8);b.atkCD=rand(4,8);b.atkOn=ahead.r;if(Math.random()<.5)botSay(b,'pass');}
     let dd=dt*(3.4-28*(1-b.sm));dd=dd<0?dd*[.72,1,1.28][dLvl()]:dd*[1.25,1,.85][dLvl()];
-    if(b.atk>0)dd+=dt*3.4;if(ahead&&ahead.d<6&&ahead.d>1.5)dd+=dt*1.1;if(b.turbo>0)dd+=dt*7;
+    if(b.atk>0)dd+=dt*3.4;if(ahead&&ahead.d<6&&ahead.d>1.5)dd+=dt*1.1;if(b.turbo>0)dd+=dt*7;if(b.sd<22)dd+=dt*1.6;
     b.sd=Math.min(100,b.sd+dd)-pr*(b.turbo>0?0:1);
     const tx=clamp(P.x+(b.sd-swarm.dist)*6,40,W-70);b.x=lerp(b.x,tx,Math.min(1,dt*3));
-    const MK=b.mount&&b.mount.k,skill=Math.min(.995,b.D.skill-(b.atk>0?.045:0)+(b.mount?.02:0));
+    const MK=b.mount&&b.mount.k,skill=Math.min(.995,b.D.skill-(b.atk>0?.045:0)+(b.mount?.02:0)+(b.sd<30?.05:0));
     if(water||MK==='yusufcuk'){const fy=water?GROUND-120:GROUND-150;b.y=lerp(b.y,fy+Math.sin(R.t*2+b.an*.1)*40,dt*3);b.on=false;b.vy=0;b.plat=null;}
     else{const g=botGround(b),prevY=b.y;
       if(b.on||b.plat){for(const o of obs){if(o.dead||o.t==='web')continue;const pt=PLAT_T.has(o.t)||o.t==='log'?(o.t==='ramp'?null:GROUND-(o.h||0)):null;
@@ -4691,14 +4691,14 @@ botUpdate=function(dt,dx){const R=botRace;if(!R||R.done)return;R.t+=dt;
         burst(it.x,it.y,16,'255,220,140',260,0,4,.5);tone('triangle',500,900,.08,.04);float(clamp(b.x,80,W-80),b.y-100-sh,TL(b.D.n).toLocaleUpperCase(SET.lang==='tr'?'tr-TR':undefined)+' '+TL(BOT_GRAB[it.t])+' '+TL('KAPTI!'),'255,220,140');}}
     if(b.sd<=0){b.place=botAlive().length+(state==='play'?1:0);b.out=true;sfx.warn();float(clamp(b.x,60,W-60),b.y-90,TL(b.D.n).toLocaleUpperCase(SET.lang==='tr'?'tr-TR':undefined)+' '+TL('YAKALANDI!'),'255,120,90');botSay(b,'out');
       burst(b.x,b.y-30,30,'200,120,60',360,500,5,.8);shake=Math.max(shake,8);if(b.mount){mFlee.push({k:b.mount.k,x:b.x,y:b.y,vx:-60,vy:-420,t:0,rot:0});b.mount=null;}if(!botAlive().length&&state==='play')botFinish(1);}
-    if(!b.passed&&b.x>P.x+30&&b.sd>swarm.dist+8){b.passed=1;botSay(b,'pass');}if(b.x<P.x-20)b.passed=0;
+    if(!b.passed&&b.x>P.x+30&&b.sd>swarm.dist+8){b.passed=1;}if(b.x<P.x-20)b.passed=0;
     if(Math.random()<.4*dt*60&&b.D.snail&&b.on&&!b.mount)parts.push({x:b.x-16,y:b.y-1,vx:-60,vy:0,g:0,s:rand(2,3.5),l:.8,m:.8,c:'200,230,170'});
     if(b.turbo>0&&Math.random()<.6*dt*60)parts.push({x:b.x-18,y:b.y-rand(6,50),vx:rand(-420,-260),vy:rand(-30,30),g:0,s:rand(2,4),l:.25,m:.25,c:'255,170,60'});}
   const all=[{p:1,x:P.x,y:P.y,get vy(){return P.vy},sl:P.slide>0&&P.onGround}].concat(R.bots.filter(b=>!b.out&&!(b.burrow>0)).map(b=>({b,x:b.x,y:b.y,vy:b.vy,sl:b.sl>0})));
   for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++){const A=all[i],B=all[j],key=(A.p?'p':R.bots.indexOf(A.b))+'-'+(B.p?'p':R.bots.indexOf(B.b));if(R.cd[key]>0){R.cd[key]-=dt;continue;}
     if(R.t<2.5||Math.abs(A.x-B.x)>24||Math.abs(A.y-B.y)>62)continue;R.cd[key]=.8;
     const top=A.y<B.y-28?A:B.y<A.y-28?B:null;
-    if(top&&top.vy>0){const low=top===A?B:A;if(top.p){P.vy=-640;P.onGround=false;}else{top.b.vy=-600;top.b.on=false;top.b.plat=null;}if(low.p){speedMul=Math.min(speedMul,.6);swarm.dist-=5;}else if(!(low.b.shield>0)){low.b.sm=Math.min(low.b.sm,.6);low.b.sd-=5;}
+    if(top&&top.vy>0){const low=top===A?B:A;botEvt('bonk',top,low);if(top.p){P.vy=-640;P.onGround=false;}else{top.b.vy=-600;top.b.on=false;top.b.plat=null;}if(low.p){speedMul=Math.min(speedMul,.6);swarm.dist-=5;}else if(!(low.b.shield>0)){low.b.sm=Math.min(low.b.sm,.6);low.b.sd-=5;}
       if(time>(R.ft||0)){R.ft=time+.5;float((A.x+B.x)/2,Math.min(A.y,B.y)-70,'BONK!','255,230,140');}tone('square',300,160,.1,.06);continue;}
     if(Math.abs(A.y-B.y)>30)continue;const back=A.x<B.x?A:B,front=back===A?B:A,fsd=front.p?swarm.dist:front.b.sd,hard=(back.b&&(back.b.atk>0||back.b.turbo>0));
     if(hard&&!front.p&&Math.random()<.5){front.b.sm=Math.min(front.b.sm,.85);front.b.sd-=2;back.b.sd=Math.max(back.b.sd,fsd+4.6);if(time>(R.ft||0)){R.ft=time+.5;float(back.x,back.y-80,TL('SOLLADI!'),'255,220,120');}continue;}
@@ -4713,6 +4713,56 @@ const _db42=drawBot;drawBot=function(b){const M=b.mount&&MOUNTS[b.mount.k];
   if(b.shield>0&&!b.out){ctx.strokeStyle=`rgba(140,255,150,${.5+.3*Math.sin(time*8)})`;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(b.x,b.y-30-(M?M.seat:0),30,40,0,0,7);ctx.stroke();}
   if(b.atk>0&&!b.out)txt('⚡',b.x+24,b.y-60-(M?M.seat:0),16,'#ffd36a','center',900);};
 Object.assign(I18N.en,{'TURBOYU':'THE TURBO','KALKANI':'THE SHIELD','TÜYÜ':'THE FEATHER','BİNEĞİ':'THE MOUNT','KAPTI!':'GRABBED','SOLLADI!':'OVERTAKE!','TOP!':'BALL!'});
+try{TLC.clear();}catch(e){}
+
+/* ---------- v4.3: bot kişilikleri ---------- */
+const BL={
+  angry:['Hey {ad}! Geri dön buraya!','Bu daha bitmedi {ad}!','Beni nasıl geçersin {ad}?!','Acele etme {ad}, yakalarım seni!','Hile var bu işte {ad}!'],
+  bye:['Görüşürüz {ad}!','Hoşça kal {ad}!','Toz yut {ad}!','Arkamda kal {ad}!','Bay bay {ad}!'],
+  mock:['Kafan ne kadar rahatmış {ad}!','Basamak gibisin {ad}!','Teşekkürler trambolin {ad}!','Zıplamak için birebirsin {ad}!'],
+  stop:['Kafamdan in {ad}!','Dur artık {ad}, ezildim!','Bir daha yaparsan görürsün {ad}!','Ben trambolin değilim {ad}!'],
+  panic:['Sürü çok yakın!!','Kaçın! Kaçın!','Arkamda termit nefesi hissediyorum!','Ayaklarım, hızlanın!'],
+  calm:['Burası çok huzurlu...','Sürü nerede kaldı?','Bu tempoyla bütün gün koşarım!'],
+  warn:['Kral Karınca, arkana bak!','Sürü seni yakalayacak Kral Karınca!','Hızlan Kral Karınca, hı hı!']};
+const BIOL=['Odun kokusu... ev gibi!','Mantarlara basmayın, zıplatırlar!','Glu glu... suyu hiç sevmem!','Iyy, çamur!','Reçine her yere yapışıyor!','Iyy, ne koku!','Kıymıklara dikkat!','Burası dar, itişmeyin!','Gözüm kamaştı!','Temiz hava!','Çimenler dev gibi!','Kraliçenin sarayı... sessiz olun!'];
+const BIOX={sumuk:{3:'Çamur! Benim mekânım!',2:'Yüzmeyi severim, yavaş da olsa!'},vizviz:{10:'Çiçek kokusu! Vızzz!',2:'Kanatlarım ıslandı!'},kirinti:{4:'Tünel! Burada ben ustayım!'},burgl2:{2:'S-su ve elektronik... k-kötü fikir!',5:'G-geri dönüşüm zamanı!'},fener:{6:'Karanlık? Ben ışık saçarım!'},pirpir:{10:'Çiçekler! Dur, bir koklayayım!'},agci:{7:'Dar tüneller? Ağ örmek için mükemmel!'},boynuz:{11:'Saray mı? Boynuzlarım hazır!'},benek:{9:'Güneş! Beneklerim parlıyor!'},kivilcim:{2:'Su mu?! Ateşim sönecek!'}};
+const TIC={sumuk:'Ahh... ',vizviz:'Vızz! ',burgl2:'B-b-',kirinti:'',fener:'',pirpir:'',agci:'Hıh! ',boynuz:'Hrr! ',benek:'',kivilcim:'Fşş! '};
+function bRun(x){return x.me||x.p?{me:1}:{b:x.b};}
+function bNm(r){return r.me||r.p?'Kral Karınca':r.b.D.n;}
+function botLine(b,key,target,delay,force){const R=botRace;if(!R||!b||b.out)return;const L=BL[key];if(!L)return;let t=TL(L[Math.floor(Math.random()*L.length)]);if(target)t=t.replace('{ad}',TL(bNm(target)));
+  if(Math.random()<.4&&TIC[b.D.id])t=TL(TIC[b.D.id]).replace(/\s$/,' ')+t;R.q=R.q||[];R.q.push({b,t,at:time+(delay||0),force});}
+function botLineRaw(b,text,delay){const R=botRace;if(!R||!b||b.out)return;R.q=R.q||[];R.q.push({b,t:TL(text),at:time+(delay||0)});}
+function botQ(){const R=botRace;if(!R||!R.q)return;for(const q of R.q){if(q.at0===undefined)q.at0=q.at;if(q.done||time<q.at)continue;if(time-q.at0>2.2){q.done=1;continue;}if(!q.force&&time<botSayT)continue;q.done=1;if(q.b.out)continue;q.b.say=q.t;q.b.sayT=2.4;botSayT=time+1.1;}R.q=R.q.filter(q=>!q.done);if(R.q.length>6)R.q=R.q.slice(-6);}
+function botEvt(k,A,B){const R=botRace;if(!R)return;
+  if(k==='bonk'){const top=A,low=B;if(top.b)botLine(top.b,'mock',bRun(low),0,true);if(low.b)botLine(low.b,'stop',bRun(top),.6);}}
+const _bu43=botUpdate;botUpdate=function(dt,dx){const R=botRace;if(!R||R.done)return _bu43.apply(this,arguments);
+  const rank=()=>{const L=[{id:'p',sd:swarm.dist}].concat(R.bots.filter(b=>!b.out).map(b=>({id:R.bots.indexOf(b),sd:b.sd,b})));L.sort((a,b)=>b.sd-a.sd);const m={};L.forEach((r,i)=>m[r.id]=i);return m;};
+  const before=R.rk||rank();
+  const r=_bu43.apply(this,arguments);if(!botRace||botRace.done)return r;
+  const after=rank();R.rk=after;R.pc=R.pc||{};
+  if(R.t>3){for(const a in after)for(const c in after){if(a===c||before[a]===undefined||before[c]===undefined)continue;if(before[a]>before[c]&&after[a]<after[c]){const key=a+'>'+c;if((R.pc[key]||0)>time)continue;R.pc[key]=time+5;R.pc[c+'>'+a]=time+3;
+      const pa=a==='p'?{me:1}:{b:R.bots[a]},pc=c==='p'?{me:1}:{b:R.bots[c]};
+      if(pa.b&&Math.random()<.75)botLine(pa.b,'bye',pc);if(pc.b&&Math.random()<.7)botLine(pc.b,'angry',pa,.7);}}}
+  if(R.lastBi!==biomeCur){if(R.lastBi!==undefined){const al=R.bots.filter(b=>!b.out);const pick=al.sort(()=>Math.random()-.5).slice(0,2);pick.forEach((b,i)=>{const sp=BIOX[b.D.id]&&BIOX[b.D.id][biomeCur];botLineRaw(b,sp||BIOL[biomeCur]||'',.8+i*1.4);});}R.lastBi=biomeCur;}
+  for(const b of R.bots){if(b.out)continue;b.pT=Math.max(0,(b.pT||0)-dt);
+    if(b.sd<24&&b.pT<=0){b.pT=9;botLine(b,'panic',null,0);}else if(b.sd>88&&b.pT<=0&&Math.random()<dt*.05){b.pT=15;botLine(b,'calm',null,0);}
+    if(b.on&&!b.plat&&!(b.burrow>0)&&b.sl<=0){let near=false;for(const o of obs){if(o.dead)continue;const d=o.x-b.x;if(d>-20&&d<150){near=true;break;}}
+      if(!near&&Math.random()<dt*(.18+(b.atk>0?.3:0)+(b.sd>80?.15:0))){b.vy=-rand(520,840);b.on=false;if(Math.random()<.25)parts.push({x:b.x,y:b.y,vx:0,vy:-40,g:0,s:3,l:.4,m:.4,c:'255,240,200'});}}}
+  if(swarm.dist<22&&(R.wT||0)<time&&state==='play'){R.wT=time+10;const al=R.bots.filter(b=>!b.out&&b.sd>swarm.dist);if(al.length)botLine(al[Math.floor(Math.random()*al.length)],'warn',null,0);}
+  botQ();return r;};
+Object.assign(I18N.en,{'Hey {ad}! Geri dön buraya!':'Hey {ad}! Get back here!','Bu daha bitmedi {ad}!':'This isn\'t over, {ad}!','Beni nasıl geçersin {ad}?!':'How dare you pass me, {ad}?!','Acele etme {ad}, yakalarım seni!':'Not so fast {ad}, I\'ll catch you!','Hile var bu işte {ad}!':'Something\'s fishy here, {ad}!',
+  'Görüşürüz {ad}!':'See ya, {ad}!','Hoşça kal {ad}!':'Bye bye, {ad}!','Toz yut {ad}!':'Eat my dust, {ad}!','Arkamda kal {ad}!':'Stay behind me, {ad}!','Bay bay {ad}!':'Toodles, {ad}!',
+  'Kafan ne kadar rahatmış {ad}!':'Your head is so comfy, {ad}!','Basamak gibisin {ad}!':'You make a great step, {ad}!','Teşekkürler trambolin {ad}!':'Thanks for the trampoline, {ad}!','Zıplamak için birebirsin {ad}!':'Perfect for jumping, {ad}!',
+  'Kafamdan in {ad}!':'Get off my head, {ad}!','Dur artık {ad}, ezildim!':'Stop it {ad}, I\'m squashed!','Bir daha yaparsan görürsün {ad}!':'Do that again and you\'ll see, {ad}!','Ben trambolin değilim {ad}!':'I\'m not a trampoline, {ad}!',
+  'Sürü çok yakın!!':'The swarm is too close!!','Kaçın! Kaçın!':'Run! Run!','Arkamda termit nefesi hissediyorum!':'I can feel termite breath behind me!','Ayaklarım, hızlanın!':'Legs, go faster!',
+  'Burası çok huzurlu...':'So peaceful up here...','Sürü nerede kaldı?':'Where did the swarm go?','Bu tempoyla bütün gün koşarım!':'I could run all day at this pace!',
+  'Kral Karınca, arkana bak!':'Ant King, look behind you!','Sürü seni yakalayacak Kral Karınca!':'The swarm is gonna get you, Ant King!','Hızlan Kral Karınca, hı hı!':'Speed up, Ant King, heh heh!',
+  'Odun kokusu... ev gibi!':'Smell of wood... feels like home!','Mantarlara basmayın, zıplatırlar!':'Don\'t step on mushrooms, they bounce you!','Glu glu... suyu hiç sevmem!':'Glub glub... I hate water!','Iyy, çamur!':'Ew, mud!','Reçine her yere yapışıyor!':'Sap sticks to everything!','Iyy, ne koku!':'Ew, what a smell!',
+  'Kıymıklara dikkat!':'Watch out for splinters!','Burası dar, itişmeyin!':'It\'s narrow here, no shoving!','Gözüm kamaştı!':'The light is blinding!','Temiz hava!':'Fresh air!','Çimenler dev gibi!':'The grass is gigantic!','Kraliçenin sarayı... sessiz olun!':'The queen\'s palace... be quiet!',
+  'Çamur! Benim mekânım!':'Mud! My kind of place!','Yüzmeyi severim, yavaş da olsa!':'I like swimming, slowly though!','Çiçek kokusu! Vızzz!':'Flower scent! Bzzz!','Kanatlarım ıslandı!':'My wings got wet!','Tünel! Burada ben ustayım!':'Tunnels! I\'m the master here!',
+  'S-su ve elektronik... k-kötü fikir!':'W-water and electronics... b-bad idea!','G-geri dönüşüm zamanı!':'R-recycling time!','Karanlık? Ben ışık saçarım!':'Dark? I bring the light!','Çiçekler! Dur, bir koklayayım!':'Flowers! Wait, let me sniff one!',
+  'Dar tüneller? Ağ örmek için mükemmel!':'Narrow tunnels? Perfect for weaving webs!','Saray mı? Boynuzlarım hazır!':'A palace? My horns are ready!','Güneş! Beneklerim parlıyor!':'Sunshine! My spots are shining!','Su mu?! Ateşim sönecek!':'Water?! My fire will go out!',
+  'Ahh... ':'Ahh... ','Vızz! ':'Bzz! ','B-b-':'B-b-','Hıh! ':'Hmph! ','Hrr! ':'Grr! ','Fşş! ':'Fsss! '});
 try{TLC.clear();}catch(e){}
 
 /* ---------- HUD & screens ---------- */
@@ -4805,7 +4855,7 @@ function drawMenu(){
   {const Sn=SEAS[SEASON.s];txt(Sn.ic+' '+Sn.n+(SEASON.yilbasi?' • YILBAŞI':SEASON.cadilar?' • CADILAR':''),p.x+16,p.y+22,12,Sn.c,'left',900);}
   txt('Zorluk: '+DIFF_N[SET.diff],p.x+w-16,p.y+22,12,DIFF_C[SET.diff],'right',900);
   const pul=.7+.3*Math.sin(time*5);ctx.globalAlpha=pul;txt(touch?'BAŞLAMAK İÇİN DOKUN':'BAŞLAMAK İÇİN BOŞLUK',cx,p.y+380,20,'#ffd36a','center',900);ctx.globalAlpha=1;
-  txt('v4.2  •  YENİ: Botlar artık binek kapıyor, platformlara zıplıyor, sollama yapıyor!',cx,p.y+406,Math.min(12,w/50),'#9fe6ff','center',700);
+  txt('v4.3  •  YENİ: Botların dili çözüldü! Laf atıyor, kızıyor, araziye tepki veriyor!',cx,p.y+406,Math.min(12,w/50),'#9fe6ff','center',700);
   if(extOK)txt(EXT_CREDIT,cx,VH-offY-14,12,'#cdb48c','center',600);
   const K=SKINS[skin],sy=p.y+282;
   ctx.fillStyle='rgba(255,255,255,.07)';rr(cx-150,sy-24,300,48,14);ctx.fill();
