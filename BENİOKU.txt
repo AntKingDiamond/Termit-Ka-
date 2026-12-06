@@ -1,4 +1,4 @@
-TERMİT KAÇIŞI v4.6.1 — UYGULAMA PAKETİ
+TERMİT KAÇIŞI v4.7 — UYGULAMA PAKETİ
 =====================================
 
 Bu klasör, oyunun telefona kurulabilen uygulama (PWA) sürümüdür.
@@ -6,6 +6,7 @@ Bu klasör, oyunun telefona kurulabilen uygulama (PWA) sürümüdür.
 yatay ekran ayarı), sw.js (çevrimdışı çalışma), icon-192.png / icon-512.png
 (uygulama ikonu), cover.png (kapak / mağaza görseli).
 
+v4.7: Böcek kostümlerine kıyafet
 v4.6.1: Fotoğraf kaydetme Claude sayfasında da çalışıyor
 v4.6: Gardırop (üst/alt/ayakkabı/sırt), pelerin-kanat-jetpack, yeni tuşlar (atılma, laf atma, yetenek, fotoğraf modu), tırtıl→kelebek, ritim bonusu, menüde fısıldayan termitler, sonsuz mod anomalisi
 v4.5: Bot yarışında başlangıç biyomu seçimi (12 biyom + rastgele)

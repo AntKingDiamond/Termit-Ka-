@@ -3960,7 +3960,7 @@ function drawLabMounts(x0,cy,iw,ch0){const cw=(iw-30)/4,ch=ch0-26;
     if(own)button(X+14,cy+ch-52,cw-28,38,'Açık ✓',true,()=>{});
     else{costChips(M.cost,mx,cy+ch-70);button(X+14,cy+ch-44,cw-28,34,'Evcilleştir',canPay(M.cost),()=>{if(!pay(M.cost)){labSay('Element yetmiyor!');sfx.warn&&sfx.warn();return;}lab.mounts.push(k);saveLab();labSay(M.n+' evcilleştirildi! 🐾');sfx.ach();});}});
   if(labMsgT<=0)txt('Binekler koşuda eyer olarak çıkar. Evcilleştirdiklerin karşına çıkar.',x0+iw/2,cy+ch+14,12,'#b9e39a','center',600);}
-Object.assign(I18N.en,{'v4.6  •  YENİ: Gardırop, pelerin ve jetpack, tırtıl, ritim, atılma, fotoğraf modu!':'v4.6  •  NEW: Wardrobe, capes and jetpack, caterpillar, rhythm, dash, photo mode!','Yetenek (R)':'Ability (R)','Çekirge':'Grasshopper','Bok Böceği':'Dung Beetle','Yusufçuk':'Dragonfly','Solucan':'Earthworm','ÇEKİRGE!':'GRASSHOPPER!','BOK BÖCEĞİ!':'DUNG BEETLE!','YUSUFÇUK!':'DRAGONFLY!','SOLUCAN!':'EARTHWORM!',
+Object.assign(I18N.en,{'v4.7  •  YENİ: Böcek kostümlerine kıyafet! Gardırop, pelerin, jetpack, tırtıl, ritim, atılma, fotoğraf modu':'v4.7  •  NEW: Clothes on bug costumes! Wardrobe, capes, jetpack, caterpillar, rhythm, dash, photo mode','Yetenek (R)':'Ability (R)','Çekirge':'Grasshopper','Bok Böceği':'Dung Beetle','Yusufçuk':'Dragonfly','Solucan':'Earthworm','ÇEKİRGE!':'GRASSHOPPER!','BOK BÖCEĞİ!':'DUNG BEETLE!','YUSUFÇUK!':'DRAGONFLY!','SOLUCAN!':'EARTHWORM!',
   'Dev zıplama  •  havada basılı tut: süzül':'Giant jumps  •  hold in the air: glide','Önündeki dev top yoldaki her şeyi ezer':'Its giant ball crushes everything in the way','Zıplamayı basılı tut: uç  •  suda oksijen bitmez':'Hold jump: fly  •  no oxygen loss in water','Aşağı tuşu: toprağa dal, engellerin altından geç':'Down: burrow underground, pass under obstacles',
   'BİNEKLER':'MOUNTS','Evcilleştir':'Tame','Açık ✓':'Unlocked ✓','Bindin ✓':'Ridden ✓','Henüz binmedin':'Not ridden yet','Binekler koşuda eyer olarak çıkar. Evcilleştirdiklerin karşına çıkar.':'Mounts appear as saddles during runs. Tamed mounts can show up.',
   'Bineğin kaçtı!':'Your mount ran away!','Binek yoruldu!':'Your mount got tired!','Kuzen buluşması! +50':'Cousin reunion! +50','TOP! +20':'BALL! +20','Toprak enerjisi bitti!':'Out of burrow energy!','evcilleştirildi! 🐾':'tamed! 🐾','Element yetmiyor!':'Not enough elements!',
@@ -4937,7 +4937,7 @@ drawHats=function(){const w=Math.min(920,W-16),H=510,p=panel(w,H),cx=W/2;txt('GA
     if(!o2)txt('🔒',X+cw-14,Y+14,12,'#fff','center',800);if(act)txt('✓',X+cw-14,Y+14,14,'#b9e39a','center',900);
     txt(It.n,X+cw/2,Y+rh-12,Math.min(11,cw/10),o2?'#fff3d6':'#9a8a76','center',800);
     btns.push({x:X,y:Y,w:cw,h:rh,fn:()=>{wSel=i;tone('triangle',700,900,.05,.04);if(o2)wSet(It.id);}});});
-  txt(wTab===0?'Kasa: '+bank+' kristal  •  Şapkalar kasa büyüdükçe kendiliğinden açılır':'Kıyafet ve sırt eşyaları insan kostümlerinde görünür  •  Sırt yetenekleri her kostümde R tuşuyla çalışır',cx,p.y+H-62,11,'#9fe6ff','center',700);
+  txt(wTab===0?'Kasa: '+bank+' kristal  •  Şapkalar kasa büyüdükçe kendiliğinden açılır':'Kıyafetler böcek kostümlerine de uyar  •  Sırt yetenekleri R tuşuyla çalışır',cx,p.y+H-62,11,'#9fe6ff','center',700);
   button(cx-100,p.y+H-46,200,36,'Geri (Esc)',true,goMenu);};
 const _oh46=openHats;openHats=function(){const r=_oh46.apply(this,arguments);wTab=0;wSel=Math.max(0,HATS.findIndex(H=>H.id===hat));return r;};
 const _db46=drawBot;drawBot=function(){const o=outfitOff;outfitOff=true;try{return _db46.apply(this,arguments);}finally{outfitOff=o;}};
@@ -4946,7 +4946,7 @@ const _dgr46=drawGhostRun;drawGhostRun=function(){const o=outfitOff;outfitOff=tr
 Object.assign(I18N.en,{'GARDIROP':'WARDROBE','Gardırop':'Wardrobe','Gardırop (U)':'Wardrobe (U)','Üst':'Top','Alt':'Bottom','Ayakkabı':'Shoes','Sırt':'Back','Şapka':'Hat','Kostümün kendisi':'Costume default','Kırmızı Tişört':'Red T-shirt','Mavi Kapüşonlu':'Blue Hoodie','Sarı Yağmurluk':'Yellow Raincoat','Yeşil Kazak':'Green Sweater','Mor Ceket':'Purple Jacket','Laboratuvar Önlüğü':'Lab Coat','BURG.L Yeleği':'BURG.L Vest',
   'Kot Pantolon':'Jeans','Siyah Pantolon':'Black Pants','Kargo Pantolon':'Cargo Pants','Kırmızı Eşofman':'Red Track Pants','Gri Kumaş':'Grey Slacks','Beyaz Pantolon':'White Pants','Kaşif Botu':'Explorer Boots','Beyaz Spor':'White Sneakers','Kırmızı Spor':'Red Sneakers','Siyah Bot':'Black Boots','Yağmur Botu':'Rain Boots','Mavi Spor':'Blue Sneakers','Altın Ayakkabı':'Golden Shoes',
   'Sırt eşyası yok':'No back item','Kırmızı Pelerin':'Red Cape','Gece Pelerini':'Night Cape','Yaprak Pelerin':'Leaf Cape','Böcek Kanatları':'Bug Wings','Roket Jetpack':'Rocket Jetpack','Çimen Ormanına ulaş':'Reach the Grass Forest','Süzülme':'Glide','Havada asılı kal':'Hover','Roket itişi':'Rocket boost','Yetenek (R): {ad}':'Ability (R): {ad}',
-  'Kıyafet ve sırt eşyaları insan kostümlerinde görünür  •  Sırt yetenekleri her kostümde R tuşuyla çalışır':'Clothes and back items show on human costumes  •  Back abilities work with any costume via R'});
+  'Kıyafetler böcek kostümlerine de uyar  •  Sırt yetenekleri R tuşuyla çalışır':'Clothes and back items show on human costumes  •  Back abilities work with any costume via R'});
 try{TLC.clear();}catch(e){}
 
 /* ---------- v4.6b: yeni tuşlar — atılma, laf atma, yetenek, fotoğraf ---------- */
@@ -5148,6 +5148,46 @@ Object.assign(I18N.en,{'...derinlerde bir şey uyanıyor...':'...something is wa
   'Bazı kırkayak anneleri yumurtalarının ve yavrularının etrafına sarılarak onları korur.':'Some centipede mothers coil around their eggs and young to protect them.'});
 try{TLC.clear();}catch(e){}
 
+/* ---------- v4.7: böcek kostümlerine kıyafet ---------- */
+let cbCap=null;const critAnch={};
+const _cs47=cShine;cShine=function(x,y,rx,ry,rot){if(cbCap)cbCap.sh.push({m:ctx.getTransform(),x,y,rx,ry,rot:rot||0});return _cs47.apply(this,arguments);};
+const _cl47=cLeg;cLeg=function(hx,hy,kx,ky,fx,fy,w){if(cbCap)cbCap.ft.push({m:ctx.getTransform(),x:fx,y:fy,kx,ky,w:w||2.5});return _cl47.apply(this,arguments);};
+function cbLocal(m0i,m,x,y){const r=m0i.multiply(m),p=r.transformPoint(new DOMPoint(x,y));return{x:p.x,y:p.y,s:Math.sqrt(Math.abs(r.a*r.d-r.b*r.c))};}
+function bugTop(T,e){const {x,y,rx,ry}=e;ctx.save();ctx.beginPath();ctx.ellipse(x,y,rx*1.06,ry*1.06,e.rot,0,7);ctx.clip();const g=ctx.createLinearGradient(x,y-ry,x,y+ry);g.addColorStop(0,shadeHex(T.c,.15));g.addColorStop(1,shadeHex(T.c,-.25));ctx.fillStyle=g;ctx.fillRect(x-rx*1.2,y-ry*1.2,rx*2.4,ry*2.4);
+  ctx.strokeStyle='rgba(0,0,0,.28)';ctx.lineWidth=Math.max(.8,rx*.08);ctx.beginPath();ctx.moveTo(x+rx*.15,y-ry);ctx.lineTo(x+rx*.15,y+ry);ctx.stroke();
+  if(T.id==='onluk'||T.id==='ceket'){ctx.fillStyle=T.id==='onluk'?'#8a96a0':'#e8c060';for(let i=-1;i<=1;i++){ctx.beginPath();ctx.arc(x+rx*.32,y+i*ry*.4,Math.max(.8,rx*.09),0,7);ctx.fill();}}
+  if(T.id==='kapson'){ctx.fillStyle=shadeHex(T.c,-.3);ctx.beginPath();ctx.ellipse(x-rx*.55,y-ry*.55,rx*.45,ry*.45,0,0,7);ctx.fill();}
+  if(T.id==='yagmur'){ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(x,y,rx*.7,ry*.7,0,Math.PI*1.1,Math.PI*1.6);ctx.stroke();}
+  if(T.id==='yelek'){ctx.fillStyle='#2a1406';ctx.font=`900 ${Math.max(5,rx*.8)}px ${FONT}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('B',x-rx*.2,y+1);}
+  ctx.fillStyle='rgba(255,255,255,.22)';ctx.beginPath();ctx.ellipse(x-rx*.25,y-ry*.5,rx*.45,ry*.18,-.2,0,7);ctx.fill();ctx.restore();
+  ctx.strokeStyle=shadeHex(T.c,-.4);ctx.lineWidth=Math.max(.8,rx*.07);ctx.beginPath();ctx.ellipse(x,y,rx*1.04,ry*1.04,e.rot,0,7);ctx.stroke();}
+function bugBot(B,e){const {x,y,rx,ry}=e;ctx.save();ctx.beginPath();ctx.ellipse(x,y,rx*1.02,ry*1.02,e.rot,0,7);ctx.clip();ctx.translate(x,y);ctx.rotate(e.rot);
+  for(const f of[-.45,0,.45]){const g=ctx.createLinearGradient(0,-ry,0,ry);g.addColorStop(0,shadeHex(B.c,.12));g.addColorStop(1,shadeHex(B.c,-.3));ctx.fillStyle=g;ctx.fillRect(f*rx-rx*.13,-ry*1.1,rx*.26,ry*2.2);}
+  ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(rx*.6,-ry*1.1,rx*.12,ry*2.2);ctx.fillStyle='#e8c060';ctx.fillRect(rx*.62,-ry*.18,rx*.08,ry*.36);ctx.restore();}
+function bugShoe(S,f){ctx.save();ctx.translate(f.x,f.y);const k=clamp(f.s*f.w/2.6,.5,.95);ctx.scale(k,k);ctx.fillStyle=S.c;rr(-3.2,-3.2,8,4.6,2.2);ctx.fill();ctx.fillStyle=S.s;rr(-3.6,.8,9,1.8,.9);ctx.fill();ctx.strokeStyle='rgba(0,0,0,.35)';ctx.lineWidth=.6;rr(-3.2,-3.2,8,4.6,2.2);ctx.stroke();
+  if(S.id==='spor'||S.id==='kspor'||S.id==='mavi'){ctx.strokeStyle=S.id==='spor'?'#3a6ad0':'#fff';ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(-1,-1.2);ctx.lineTo(2.5,-2);ctx.stroke();}ctx.restore();}
+function bugBack(id,A){const s=clamp(A.thor.rx/12,.36,.62);ctx.save();ctx.translate(A.thor.x-A.thor.rx*.2,A.thor.y-A.thor.ry*.6);ctx.scale(s,s);ctx.translate(2,46);try{drawBackItem(id,time*8,!P.onGround,P.slide>0,false);if(id==='jetpack'||id==='kanat')drawBackItem(id,time*8,!P.onGround,P.slide>0,true);}finally{ctx.restore();}}
+const _cb47=critterBody;critterBody=function(){const O=curOutfit();if(outfitOff||!(O.top||O.bot||O.shoe||O.back))return _cb47.apply(this,arguments);
+  const m0=ctx.getTransform&&ctx.getTransform();if(!m0||!m0.inverse||typeof DOMPoint==='undefined')return _cb47.apply(this,arguments);const m0i=m0.inverse(),A0=critAnch[skin];
+  if(O.back&&A0&&O.back!=='jetpack'&&O.back!=='kanat'){ctx.save();ctx.setTransform(m0);bugBack(O.back,A0);ctx.restore();}
+  const cap={sh:[],ft:[]};const prev=cbCap;cbCap=cap;try{_cb47.apply(this,arguments);}finally{cbCap=prev;}
+  const el=cap.sh.map(e=>{const p=cbLocal(m0i,e.m,e.x,e.y);return{x:p.x,y:p.y,rx:e.rx*p.s,ry:e.ry*p.s,rot:e.rot,a:e.rx*e.ry*p.s*p.s};}).filter(e=>e.rx>3&&e.ry>3&&e.y<-4);
+  if(!el.length)return;const abd=el.reduce((a,b)=>b.a>a.a?b:a);const rest=el.filter(e=>e!==abd&&e.a>abd.a*.08);rest.sort((a,b)=>b.x-a.x);
+  const head=rest[0]||abd;const lo=Math.min(abd.x,head.x),hi=Math.max(abd.x,head.x),mid=rest.slice(1).filter(e=>e.x>lo+2&&e.x<hi-2&&e.a<abd.a*.8);
+  let thor=mid.length?mid.reduce((a,b)=>Math.abs(b.x-(head.x+abd.x)/2)<Math.abs(a.x-(head.x+abd.x)/2)?b:a):null;
+  if(thor){thor={...thor,rx:Math.min(thor.rx,abd.rx*.7),ry:Math.min(thor.ry,abd.ry*.7)};}
+  else if(head!==abd){const gL=abd.x+abd.rx*.75,gR=head.x-head.rx*.6;const r=clamp(Math.min(head.rx,abd.rx*.55),3.5,9);thor={x:gR>gL?(gL+gR)/2:(abd.x+head.x)/2,y:(abd.y*.6+head.y*.4),rx:r,ry:r*.85,rot:0,a:r*r,syn:1};}
+  else thor={x:abd.x+abd.rx*.4,y:abd.y-abd.ry*.2,rx:abd.rx*.4,ry:abd.ry*.4,rot:0,a:1,syn:1};
+  const A={abd,thor,head};critAnch[skin]=A;
+  ctx.save();ctx.setTransform(m0);
+  const T=WTOP.find(x=>x.id===O.top),B=WBOT.find(x=>x.id===O.bot),S=WSHO.find(x=>x.id===O.shoe);
+  if(B&&B.id)bugBot(B,abd);if(T&&T.id)bugTop(T,thor);
+  if(S&&S.id){const ft=cap.ft.map(f=>{const p=cbLocal(m0i,f.m,f.x,f.y);return{x:p.x,y:p.y,s:p.s,w:f.w};}).filter(f=>f.y>-14);for(const f of ft)bugShoe(S,f);}
+  if(O.back==='jetpack'||O.back==='kanat')bugBack(O.back,A);
+  ctx.restore();};
+Object.assign(I18N.en,{'Kıyafetler böcek kostümlerine de uyar  •  Sırt yetenekleri R tuşuyla çalışır':'Clothes fit bug costumes too  •  Back abilities work via R'});
+try{TLC.clear();}catch(e){}
+
 /* ---------- HUD & screens ---------- */
 function txt(t,x,y,size,col,align,wt){t=TL(t);ctx.font=`${wt||800} ${size}px ${FONT}`;ctx.textAlign=align||'left';ctx.textBaseline='middle';ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillText(t,x+2,y+2);ctx.fillStyle=col;ctx.fillText(t,x,y);}
 function crystalIcon(x,y){ctx.fillStyle='#8fd3ff';ctx.beginPath();ctx.moveTo(x,y-8);ctx.lineTo(x+8,y);ctx.lineTo(x,y+8);ctx.lineTo(x-8,y);ctx.closePath();ctx.fill();ctx.fillStyle='#e6a8ff';ctx.beginPath();ctx.moveTo(x,y-4);ctx.lineTo(x+4,y);ctx.lineTo(x,y+4);ctx.lineTo(x-4,y);ctx.closePath();ctx.fill();}
@@ -5238,7 +5278,7 @@ function drawMenu(){
   {const Sn=SEAS[SEASON.s];txt(Sn.ic+' '+Sn.n+(SEASON.yilbasi?' • YILBAŞI':SEASON.cadilar?' • CADILAR':''),p.x+16,p.y+22,12,Sn.c,'left',900);}
   txt('Zorluk: '+DIFF_N[SET.diff],p.x+w-16,p.y+22,12,DIFF_C[SET.diff],'right',900);
   const pul=.7+.3*Math.sin(time*5);ctx.globalAlpha=pul;txt(touch?'BAŞLAMAK İÇİN DOKUN':'BAŞLAMAK İÇİN BOŞLUK',cx,p.y+380,20,'#ffd36a','center',900);ctx.globalAlpha=1;
-  txt('v4.6  •  YENİ: Gardırop, pelerin ve jetpack, tırtıl, ritim, atılma, fotoğraf modu!',cx,p.y+406,Math.min(12,w/50),'#9fe6ff','center',700);
+  txt('v4.7  •  YENİ: Böcek kostümlerine kıyafet! Gardırop, pelerin, jetpack, tırtıl, ritim, atılma, fotoğraf modu',cx,p.y+406,Math.min(12,w/50),'#9fe6ff','center',700);
   if(extOK)txt(EXT_CREDIT,cx,VH-offY-14,12,'#cdb48c','center',600);
   const K=SKINS[skin],sy=p.y+282;
   ctx.fillStyle='rgba(255,255,255,.07)';rr(cx-150,sy-24,300,48,14);ctx.fill();
