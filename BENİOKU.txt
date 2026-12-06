@@ -1,4 +1,4 @@
-TERMİT KAÇIŞI v3.8 — UYGULAMA PAKETİ
+TERMİT KAÇIŞI v4.0 — UYGULAMA PAKETİ
 =====================================
 
 Bu klasör, oyunun telefona kurulabilen uygulama (PWA) sürümüdür.
@@ -6,6 +6,7 @@ Bu klasör, oyunun telefona kurulabilen uygulama (PWA) sürümüdür.
 yatay ekran ayarı), sw.js (çevrimdışı çalışma), icon-192.png / icon-512.png
 (uygulama ikonu), cover.png (kapak / mağaza görseli).
 
+v4.0: Bot Yarışı (Sümük, Kırıntı, Vızvız, BURG.L-2), rekor hayaleti, Böcek Ansiklopedisi, hava durumu, İnsan Evi + Elektrikli Süpürge boss
 v3.8: 11 şapka (kostüm ve bineklerden bağımsız), Şapkalar ekranı
 v3.7: Binekler: Çekirge, Bok Böceği, Yusufçuk, Solucan; laboratuvarda Binekler sekmesi; 2 yeni başarım
 v3.6: 10 dil (Türkçe, English, Deutsch, Español, Français, Italiano, Português, Русский, 日本語, 中文 — arayüz tam; uzun hikâye metinleri diğer dillerde İngilizce), renk körlüğü modu (protanopi/döteranopi/tritanopi), tuş atama ekranı, dinamik müzik (tehlikeye göre katmanlar, turbo temposu, kombo notaları, boss vuruş efektleri, şarkı geçişleri, 7 not → gizli Skritch Ninnisi).
