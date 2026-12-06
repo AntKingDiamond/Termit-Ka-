@@ -1,4 +1,4 @@
-TERMİT KAÇIŞI v4.8 — UYGULAMA PAKETİ
+TERMİT KAÇIŞI v4.8.1 — UYGULAMA PAKETİ
 =====================================
 
 Bu klasör, oyunun telefona kurulabilen uygulama (PWA) sürümüdür.
@@ -6,6 +6,7 @@ Bu klasör, oyunun telefona kurulabilen uygulama (PWA) sürümüdür.
 yatay ekran ayarı), sw.js (çevrimdışı çalışma), icon-192.png / icon-512.png
 (uygulama ikonu), cover.png (kapak / mağaza görseli).
 
+v4.8.1: Desenli sunak yeniden
 v4.8: Detaylı engeller, sinematik Skritch, panel animasyonu, kış atkısı
 v4.7: Böcek kostümlerine kıyafet
 v4.6.1: Fotoğraf kaydetme Claude sayfasında da çalışıyor
