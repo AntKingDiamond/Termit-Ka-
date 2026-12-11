@@ -80,7 +80,7 @@ const PLAT_T=new Set(['plat','mplat','cplat','shelf','ramp','flag']),ZAP_T=new S
 let stomps=0,maxChain=0,shroomN=0,burgerN=0,shieldN=0,biomeCur=0,biomePrev=0,biomeT=1,achToasts=[],newSkin='',drops=[],dropT=1,menuHot=null;
 let lowFx=false,fpsEma=1/60,fpsN=0,acc=0,vigCv=null;
 let hitS=0,bombN=0;
-const CEIL=GROUND-360,BLEN=500,BLENS=[500,500,500,500,500,500,500,500,900,1000,1000,900],BSTART=BLENS.reduce((a,l,i)=>(a.push(i?a[i-1]+BLENS[i-1]:0),a),[]),CYC=BLENS.reduce((a,b)=>a+b,0);
+const CEIL=GROUND-360,BLEN=500,BLENS=[800,800,800,800,800,800,800,800,1400,1600,1600,1400],BSTART=BLENS.reduce((a,l,i)=>(a.push(i?a[i-1]+BLENS[i-1]:0),a),[]),CYC=BLENS.reduce((a,b)=>a+b,0);
 function biomeAt(d){d=((d%CYC)+CYC)%CYC;for(let i=BLENS.length-1;i>=0;i--)if(d>=BSTART[i])return i;return 0;}
 function biomeProg(d){const i=biomeAt(d);return clamp((((d%CYC)+CYC)%CYC-BSTART[i])/BLENS[i],0,1);}
 function songOf(b){return b>=8?b+1:b;}let water=false,o2=100,bDist=0,boss=null,proj=[],bossDoneCycle=-1,spearT=0,darkCv=null;
@@ -3961,7 +3961,7 @@ function drawLabMounts(x0,cy,iw,ch0){const cw=(iw-30)/4,ch=ch0-26;
     if(own)button(X+14,cy+ch-52,cw-28,38,'Açık ✓',true,()=>{});
     else{costChips(M.cost,mx,cy+ch-70);button(X+14,cy+ch-44,cw-28,34,'Evcilleştir',canPay(M.cost),()=>{if(!pay(M.cost)){labSay('Element yetmiyor!');sfx.warn&&sfx.warn();return;}lab.mounts.push(k);saveLab();labSay(M.n+' evcilleştirildi! 🐾');sfx.ach();});}});
   if(labMsgT<=0)txt('Binekler koşuda eyer olarak çıkar. Evcilleştirdiklerin karşına çıkar.',x0+iw/2,cy+ch+14,12,'#b9e39a','center',600);}
-Object.assign(I18N.en,{'v4.9.4  •  YENİ: Daha zor Skritch, detaylı geliş sinematiği, gardıropta silahlar (X)!':'v4.9.4  •  NEW: Tougher Skritch, a detailed arrival cinematic, weapons in the wardrobe (X)!','Yetenek (R)':'Ability (R)','Çekirge':'Grasshopper','Bok Böceği':'Dung Beetle','Yusufçuk':'Dragonfly','Solucan':'Earthworm','ÇEKİRGE!':'GRASSHOPPER!','BOK BÖCEĞİ!':'DUNG BEETLE!','YUSUFÇUK!':'DRAGONFLY!','SOLUCAN!':'EARTHWORM!',
+Object.assign(I18N.en,{'v4.9.5  •  YENİ: Daha uzun koşu yolu! Daha zor Skritch, gardıropta silahlar (X)':'v4.9.5  •  NEW: A longer run! Tougher Skritch, weapons in the wardrobe (X)','Yetenek (R)':'Ability (R)','Çekirge':'Grasshopper','Bok Böceği':'Dung Beetle','Yusufçuk':'Dragonfly','Solucan':'Earthworm','ÇEKİRGE!':'GRASSHOPPER!','BOK BÖCEĞİ!':'DUNG BEETLE!','YUSUFÇUK!':'DRAGONFLY!','SOLUCAN!':'EARTHWORM!',
   'Dev zıplama  •  havada basılı tut: süzül':'Giant jumps  •  hold in the air: glide','Önündeki dev top yoldaki her şeyi ezer':'Its giant ball crushes everything in the way','Zıplamayı basılı tut: uç  •  suda oksijen bitmez':'Hold jump: fly  •  no oxygen loss in water','Aşağı tuşu: toprağa dal, engellerin altından geç':'Down: burrow underground, pass under obstacles',
   'BİNEKLER':'MOUNTS','Evcilleştir':'Tame','Açık ✓':'Unlocked ✓','Bindin ✓':'Ridden ✓','Henüz binmedin':'Not ridden yet','Binekler koşuda eyer olarak çıkar. Evcilleştirdiklerin karşına çıkar.':'Mounts appear as saddles during runs. Tamed mounts can show up.',
   'Bineğin kaçtı!':'Your mount ran away!','Binek yoruldu!':'Your mount got tired!','Kuzen buluşması! +50':'Cousin reunion! +50','TOP! +20':'BALL! +20','Toprak enerjisi bitti!':'Out of burrow energy!','evcilleştirildi! 🐾':'tamed! 🐾','Element yetmiyor!':'Not enough elements!',
@@ -6259,7 +6259,7 @@ function drawMenu(){
   {const Sn=SEAS[SEASON.s];txt(Sn.ic+' '+Sn.n+(SEASON.yilbasi?' • YILBAŞI':SEASON.cadilar?' • CADILAR':''),p.x+16,p.y+22,12,Sn.c,'left',900);}
   txt('Zorluk: '+DIFF_N[SET.diff],p.x+w-16,p.y+22,12,DIFF_C[SET.diff],'right',900);
   const pul=.7+.3*Math.sin(time*5);ctx.globalAlpha=pul;txt(touch?'BAŞLAMAK İÇİN DOKUN':'BAŞLAMAK İÇİN BOŞLUK',cx,p.y+380,20,'#ffd36a','center',900);ctx.globalAlpha=1;
-  txt('v4.9.4  •  YENİ: Daha zor Skritch, detaylı geliş sinematiği, gardıropta silahlar (X)!',cx,p.y+406,Math.min(12,w/50),'#9fe6ff','center',700);
+  txt('v4.9.5  •  YENİ: Daha uzun koşu yolu! Daha zor Skritch, gardıropta silahlar (X)',cx,p.y+406,Math.min(12,w/50),'#9fe6ff','center',700);
   if(extOK)txt(EXT_CREDIT,cx,VH-offY-14,12,'#cdb48c','center',600);
   const K=SKINS[skin],sy=p.y+282;
   ctx.fillStyle='rgba(255,255,255,.07)';rr(cx-150,sy-24,300,48,14);ctx.fill();

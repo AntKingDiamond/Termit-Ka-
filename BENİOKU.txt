@@ -1,4 +1,4 @@
-TERMİT KAÇIŞI v4.9.4 — UYGULAMA PAKETİ
+TERMİT KAÇIŞI v4.9.5 — UYGULAMA PAKETİ
 =====================================
 
 Bu klasör, oyunun telefona kurulabilen uygulama (PWA) sürümüdür.
@@ -6,6 +6,7 @@ Bu klasör, oyunun telefona kurulabilen uygulama (PWA) sürümüdür.
 yatay ekran ayarı), sw.js (çevrimdışı çalışma), icon-192.png / icon-512.png
 (uygulama ikonu), cover.png (kapak / mağaza görseli).
 
+v4.9.5: Daha uzun koşu yolu
 v4.9.4: Daha zor Skritch, detaylı geliş, yumuşak Kurban Çukuru geçişi
 v4.9.3: Gardıropta silahlar
 v4.9.2: Akıcı çevrimiçi rakipler ve görünür yükseltmeler
