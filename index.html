@@ -3962,7 +3962,7 @@ function drawLabMounts(x0,cy,iw,ch0){const cw=(iw-30)/4,ch=ch0-26;
     if(own)button(X+14,cy+ch-52,cw-28,38,'Açık ✓',true,()=>{});
     else{costChips(M.cost,mx,cy+ch-70);button(X+14,cy+ch-44,cw-28,34,'Evcilleştir',canPay(M.cost),()=>{if(!pay(M.cost)){labSay('Element yetmiyor!');sfx.warn&&sfx.warn();return;}lab.mounts.push(k);saveLab();labSay(M.n+' evcilleştirildi! 🐾');sfx.ach();});}});
   if(labMsgT<=0)txt('Binekler koşuda eyer olarak çıkar. Evcilleştirdiklerin karşına çıkar.',x0+iw/2,cy+ch+14,12,'#b9e39a','center',600);}
-Object.assign(I18N.en,{'v4.9.8  •  YENİ: Evciller yumurtadan çıkar! Besle, büyüt, 40. seviyede bin!':'v4.9.8  •  NEW: Pets hatch from eggs! Feed them, raise them, ride them at level 40!','Yetenek (R)':'Ability (R)','Çekirge':'Grasshopper','Bok Böceği':'Dung Beetle','Yusufçuk':'Dragonfly','Solucan':'Earthworm','ÇEKİRGE!':'GRASSHOPPER!','BOK BÖCEĞİ!':'DUNG BEETLE!','YUSUFÇUK!':'DRAGONFLY!','SOLUCAN!':'EARTHWORM!',
+Object.assign(I18N.en,{'v4.9.9  •  YENİ: Evciller yumurtadan çıkar! Larva ya da nimf... besle, büyüt, bin!':'v4.9.9  •  NEW: Pets hatch from eggs! Larva or nymph... feed, raise, ride!','Yetenek (R)':'Ability (R)','Çekirge':'Grasshopper','Bok Böceği':'Dung Beetle','Yusufçuk':'Dragonfly','Solucan':'Earthworm','ÇEKİRGE!':'GRASSHOPPER!','BOK BÖCEĞİ!':'DUNG BEETLE!','YUSUFÇUK!':'DRAGONFLY!','SOLUCAN!':'EARTHWORM!',
   'Dev zıplama  •  havada basılı tut: süzül':'Giant jumps  •  hold in the air: glide','Önündeki dev top yoldaki her şeyi ezer':'Its giant ball crushes everything in the way','Zıplamayı basılı tut: uç  •  suda oksijen bitmez':'Hold jump: fly  •  no oxygen loss in water','Aşağı tuşu: toprağa dal, engellerin altından geç':'Down: burrow underground, pass under obstacles',
   'BİNEKLER':'MOUNTS','Evcilleştir':'Tame','Açık ✓':'Unlocked ✓','Bindin ✓':'Ridden ✓','Henüz binmedin':'Not ridden yet','Binekler koşuda eyer olarak çıkar. Evcilleştirdiklerin karşına çıkar.':'Mounts appear as saddles during runs. Tamed mounts can show up.',
   'Bineğin kaçtı!':'Your mount ran away!','Binek yoruldu!':'Your mount got tired!','Kuzen buluşması! +50':'Cousin reunion! +50','TOP! +20':'BALL! +20','Toprak enerjisi bitti!':'Out of burrow energy!','evcilleştirildi! 🐾':'tamed! 🐾','Element yetmiyor!':'Not enough elements!',
@@ -6364,6 +6364,7 @@ const PINFO={
   salyangoz:{r:'s',el:'su',tur:'Yumuşakça (Karından bacaklı)',cins:'Helix',eg:.96,tex:'pearl',egg:['#ffffff','#eae6f4','#a8a0c0'],col:'#c89a60',h:14.5,fav:'salata',sx:1.8,sy:-13.0,w:31},
   cekirge:{r:'r',el:'enerji',tur:'Böcek (Düzkanatlı)',cins:'Chorthippus',eg:.44,tex:'matte',egg:['#f0e0b8','#c0a070','#6a5030'],col:'#7ab840',h:15.9,fav:'salata',sx:2.8,sy:-8.4,w:32.1},
   skrit:{r:'l',el:'hepsi',tur:'Çokayaklı (Kırkayak)',cins:'Scolopendra',eg:.86,tex:'irid',egg:['#f8e8ff','#a868d0','#4a1a6a'],col:'#8a3ab0',h:17,fav:'burger',sx:0.4,sy:-6.8,w:40.6}};
+const HOLO=new Set(['ugur','isik','karinca','ari','kurt']);
 const RAR={s:{n:'Sıradan',c:'#cdb48c',t:30},r:{n:'Nadir',c:'#7ad0ff',t:120},l:{n:'Efsanevi',c:'#e0a0ff',t:300}};
 const STG=['Yumurta','Bebek','Larva','Yetişkin','Savaşçı','Senyör','Binek'];
 const FOODS=[
@@ -6384,7 +6385,7 @@ function pstSync(){while(lab.pst.length<lab.pets.length)lab.pst.push(eggNew(lab.
 pstSync();
 function petReq(lv){return 20*Math.pow(2,petStage({st:'ok',lv})-1);}
 function petStage(d){if(!d)return 0;if(d.st==='egg')return 0;if(d.st==='pupa')return 1;const l=d.lv;return l<4?1:l<10?2:l<20?3:l<30?4:l<40?5:6;}
-function stgName(id,st){return st===6&&pInfo(id).sm?'Usta':STG[st];}
+function stgName(id,st){if(st===6&&pInfo(id).sm)return 'Usta';if(st===2&&!HOLO.has(id))return id==='salyangoz'||id==='skrit'?'Genç':'Nimf';return STG[st];}
 function eggReady(d){return d&&d.st==='egg'&&Date.now()-d.t0>=d.dur;}
 function petTick(){pstSync();let ch=false;for(const d of lab.pst){if(d.st==='pupa'&&Date.now()-d.t0>=d.dur){d.st='ok';d.newSt=2;ch=true;}}if(ch)saveLab();}
 function petReadyN(){let n=0;for(const d of lab.pst)if(eggReady(d)||(d.st==='pupa'&&Date.now()-d.t0>=d.dur)||d.newSt)n++;return n;}
@@ -6407,15 +6408,15 @@ function fxSprite(id,x,y,s,ph,fx){const T=ctx.getTransform(),k=Math.max(.5,Math.
     if(fx.sen){const g=pfx.createLinearGradient(-14,-24,10,0);g.addColorStop(0,'rgba(255,255,255,.42)');g.addColorStop(.45,'rgba(255,230,160,.12)');g.addColorStop(1,'rgba(120,110,140,.25)');pfx.fillStyle=g;pfx.fillRect(-20,-30,40,36);}
   }catch(e){}finally{ctx=c0;pfx.globalCompositeOperation='source-over';}
   ctx.drawImage(PFX,0,0,bw,bh,x-20*s,y-30*s,40*s,36*s);}
-function drawLarva(id,x,y,s,ph){const I=pInfo(id);if(id==='kurt'||id==='salyangoz'){fxSprite(id,x,y,s*.85,ph,{tint:'255,250,235',a:.18});return;}
-  ctx.save();ctx.translate(x,y);ctx.scale(s,s);const n=8,body=shadeHex(I.col,.55),dark=shadeHex(I.col,-.25);
-  for(let i=0;i<n;i++){const t=i/(n-1),sx=-9+t*16,wave=Math.sin(ph*.9-i*.9),sy=-3.2-Math.sin(t*Math.PI)*1.8+wave*.7,r=2.4+Math.sin(t*Math.PI)*1.4;
+function drawLarva(id,x,y,s,ph,o){o=o||{};const I=pInfo(id);if(id==='kurt'){fxSprite(id,x,y,s*(o.short?.55:.85),ph,o.dull?{tint:'110,96,80',a:.58}:{tint:'255,250,235',a:.18});return;}
+  ctx.save();ctx.translate(x,y);ctx.scale(s*(o.short?.62:1),s*(o.short?.62:1));const n=o.short?5:8,L=o.short?10:16,body=o.dull?'#8a8070':shadeHex(I.col,.55),dark=o.dull?'#5a5048':shadeHex(I.col,-.25);
+  for(let i=0;i<n;i++){const t=i/(n-1),sx=-L/2-1+t*L,wave=Math.sin(ph*.9-i*.9),sy=-3.2-Math.sin(t*Math.PI)*1.8+wave*.7,r=2.4+Math.sin(t*Math.PI)*1.4;
     const g=ctx.createRadialGradient(sx-r*.3,sy-r*.5,.2,sx,sy,r*1.1);g.addColorStop(0,'#fffaf0');g.addColorStop(.55,body);g.addColorStop(1,shadeHex(body,-.35));ctx.fillStyle=g;ctx.beginPath();ctx.arc(sx,sy,r,0,7);ctx.fill();
     if(i>0&&i<n-1){ctx.fillStyle='rgba(60,40,20,.35)';ctx.beginPath();ctx.arc(sx,sy+r*.35,.35,0,7);ctx.fill();}}
-  const hx=8.2,hy=-4.4+Math.sin(ph*.9)*.4;const g=ctx.createRadialGradient(hx-.8,hy-1,.2,hx,hy,2.8);g.addColorStop(0,shadeHex(I.col,.4));g.addColorStop(1,dark);ctx.fillStyle=g;ctx.beginPath();ctx.arc(hx,hy,2.5,0,7);ctx.fill();
+  const hx=L/2+.2,hy=-4.4+Math.sin(ph*.9)*.4;const g=ctx.createRadialGradient(hx-.8,hy-1,.2,hx,hy,2.8);g.addColorStop(0,shadeHex(I.col,.4));g.addColorStop(1,dark);ctx.fillStyle=g;ctx.beginPath();ctx.arc(hx,hy,2.5,0,7);ctx.fill();
   ctx.fillStyle='#1a120a';ctx.beginPath();ctx.arc(hx+1.1,hy-.6,.55,0,7);ctx.fill();ctx.strokeStyle=dark;ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(hx+2.2,hy+.6);ctx.lineTo(hx+3,hy+1.4);ctx.stroke();
-  ctx.strokeStyle=dark;ctx.lineWidth=.55;for(let i=0;i<3;i++){const lx=4.2+i*1.5,sw=Math.sin(ph*2+i)*.5;ctx.beginPath();ctx.moveTo(lx,-2.4);ctx.lineTo(lx+sw,-.2);ctx.stroke();}
-  cSpec(-3,-6.2,3,.8,0,.4);ctx.restore();}
+  ctx.strokeStyle=dark;ctx.lineWidth=.55;for(let i=0;i<3;i++){const lx=L/2-3.8+i*1.5,sw=Math.sin(ph*2+i)*.5;ctx.beginPath();ctx.moveTo(lx,-2.4);ctx.lineTo(lx+sw,-.2);ctx.stroke();}
+  cSpec(-L/5,-6.2,L/5,.8,0,o.dull?.15:.4);ctx.restore();}
 function drawSaddle(sad,x,y,s){ctx.save();ctx.translate(x,y);ctx.scale(s,s);
   const C={deri:['#a8683a','#6a3a18','#e8b878'],kral:['#b8202a','#6a0a10','#ffd36a'],bilim:['#f2c12e','#1a1a1a','#f2c12e'],yaprak:['#6fb03a','#3d6a1a','#c8f080']}[sad]||['#a8683a','#6a3a18','#e8b878'];
   ctx.fillStyle=C[1];rr(-7,-1.6,14,3.6,1.6);ctx.fill();ctx.fillStyle=C[0];ctx.beginPath();ctx.moveTo(-6.5,0);ctx.quadraticCurveTo(-6,-4.2,-3,-3.4);ctx.lineTo(3,-3.4);ctx.quadraticCurveTo(6,-4.6,6.5,0);ctx.closePath();ctx.fill();
@@ -6425,14 +6426,15 @@ function drawSaddle(sad,x,y,s){ctx.save();ctx.translate(x,y);ctx.scale(s,s);
   if(sad==='kral'){ctx.fillStyle='#ffd36a';ctx.beginPath();ctx.moveTo(-1.6,-3.4);ctx.lineTo(-1.6,-5);ctx.lineTo(-.8,-4.2);ctx.lineTo(0,-5.4);ctx.lineTo(.8,-4.2);ctx.lineTo(1.6,-5);ctx.lineTo(1.6,-3.4);ctx.closePath();ctx.fill();}
   ctx.fillStyle='rgba(255,255,255,.25)';ell(-2,-3,2.6,.6);ctx.fill();ctx.restore();}
 // st: 0 yumurta, 1 bebek, 2 larva, 3 yetişkin, 4 savaşçı, 5 senyör, 6 binek; o.pupa → donuk bebek
-function stageRel(id,st){const I=pInfo(id);if(st===1)return .62;if(st===2)return 1;if(I.sm)return 1;return[0,.62,1,1,1.22,1.42,mountS(id)/1.5][st];}
+function stageRel(id,st){const I=pInfo(id);if(st===1)return .62;if(st===2)return HOLO.has(id)?1:.82;if(I.sm)return 1;return[0,.62,1,1,1.22,1.42,mountS(id)/1.5][st];}
 function mountS(id){return 85/(pInfo(id).w||24);}
 function drawPetStage(id,st,x,y,s,ph,o){o=o||{};const I=pInfo(id);
   if(st===0){drawEgg(id,x,y,s*11,o);return;}
-  if(o.pupa){fxSprite(id,x,y,s*.62,0,{tint:'110,96,80',a:.58});const pr=o.pr||0;if(pr>.5){const k=(pr-.5)*2,ss=s*.62;ctx.save();ctx.translate(x,y);ctx.scale(ss,ss);ctx.strokeStyle='rgba(30,18,8,.9)';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(-5,-9);
-    const N=Math.ceil(6*k);for(let i=1;i<=N;i++)ctx.lineTo(-5+i*1.7,-9+(i%2?-1.6:.6));ctx.stroke();ctx.strokeStyle='rgba(255,240,210,.5)';ctx.lineWidth=.35;ctx.beginPath();ctx.moveTo(-5,-8.4);for(let i=1;i<=N;i++)ctx.lineTo(-5+i*1.7,-8.4+(i%2?-1.6:.6));ctx.stroke();ctx.restore();}return;}
+  if(o.pupa){const H=HOLO.has(id),cy0=H?(id==='kurt'?-7:-6.6):-9;if(H)drawLarva(id,x,y,s,0,{short:1,dull:1});else fxSprite(id,x,y,s*.62,0,{tint:'110,96,80',a:.58});const pr=o.pr||0;if(pr>.5){const k=(pr-.5)*2,ss=s*.62;ctx.save();ctx.translate(x,y);ctx.scale(ss,ss);ctx.strokeStyle='rgba(30,18,8,.9)';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(-5,cy0);
+    const N=Math.ceil(6*k);for(let i=1;i<=N;i++)ctx.lineTo(-5+i*1.7,cy0+(i%2?-1.6:.6));ctx.stroke();ctx.strokeStyle='rgba(255,240,210,.5)';ctx.lineWidth=.35;ctx.beginPath();ctx.moveTo(-5,cy0+.6);for(let i=1;i<=N;i++)ctx.lineTo(-5+i*1.7,cy0+.6+(i%2?-1.6:.6));ctx.stroke();ctx.restore();}return;}
   const rel=stageRel(id,st);
-  if(st===2){drawLarva(id,x,y,s,ph);return;}
+  if(st===2){if(HOLO.has(id))drawLarva(id,x,y,s,ph);else fxSprite(id,x,y,s*.82,ph,{tint:'255,252,240',a:.14});return;}
+  if(st===1&&HOLO.has(id)){drawLarva(id,x,y,s,ph,{short:1});return;}
   if(st>=5&&!I.sm||st===6){ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=(st===6&&I.sm?.5:.28)+.08*Math.sin(time*3);const R=I.h*s*rel*1.6;ctx.drawImage(GLOW_Y,x-R,y-I.h*s*rel*.6-R,R*2,R*2);ctx.restore();}
   if(st===1)fxSprite(id,x,y,s*rel,ph,{tint:'255,252,240',a:.3});
   else if(st===4&&!I.sm)fxSprite(id,x,y,s*rel,ph,{war:1});
@@ -6601,7 +6603,7 @@ function drawPetCare(){const now=performance.now(),dt=Math.min(.05,(now-pc.lt)/1
     txt(Math.round(pc.bar*100)+'%',bx+15,bY-12,12,'#b9e39a','center',800);txt(d.xp+'/'+req,bx+15,bY+bH+12,10,'#a08a70','center',700);
     const nx=[4,10,20,30,40].find(l=>l>d.lv);txt(TL('Sonraki aşama')+':',rx0,bY+8,11,'#a08a70','left',700);txt(TL(stgName(id,petStage({st:'ok',lv:nx})))+' ('+TL('Sv.')+' '+nx+')',rx0,bY+26,13,'#ffd36a','left',800);
     txt(TL('Her yemek')+' +5 XP',rx0,bY+50,11,'#cdb48c','left',600);txt(TL('Favori yemek')+' ×2 ♥',rx0,bY+68,11,'#ffb0c8','left',600);}
-  else if(pupa){const pr=clamp((Date.now()-d.t0)/d.dur,0,1);ctx.fillStyle='rgba(0,0,0,.45)';rr(rx0,bY,rw-10,12,6);ctx.fill();ctx.fillStyle='#c89a60';rr(rx0,bY,(rw-10)*pr,12,6);ctx.fill();txt(fmtT(d.dur-(Date.now()-d.t0)),rx0,bY+28,14,'#fff3d6','left',800);wrapTxtL('Evcilin hareketsiz duruyor. Yarısında sırtı çatlayacak, sonunda larva olarak çıkacak.',rx0,bY+52,rw-10,11,'#cdb48c',15);}
+  else if(pupa){const pr=clamp((Date.now()-d.t0)/d.dur,0,1);ctx.fillStyle='rgba(0,0,0,.45)';rr(rx0,bY,rw-10,12,6);ctx.fill();ctx.fillStyle='#c89a60';rr(rx0,bY,(rw-10)*pr,12,6);ctx.fill();txt(fmtT(d.dur-(Date.now()-d.t0)),rx0,bY+28,14,'#fff3d6','left',800);wrapTxtL(HOLO.has(id)?'Evcilin hareketsiz duruyor. Yarısında sırtı çatlayacak, sonunda larva olarak çıkacak.':'Evcilin hareketsiz duruyor. Yarısında sırtı çatlayacak, sonunda kabuğunu atıp büyümüş olarak çıkacak.',rx0,bY+52,rw-10,11,'#cdb48c',15);}
   else if(d.st==='egg'){const ready=eggReady(d),pr=clamp((Date.now()-d.t0)/d.dur,0,1);ctx.fillStyle='rgba(0,0,0,.45)';rr(rx0,bY,rw-10,12,6);ctx.fill();ctx.fillStyle=RAR[I.r].c;rr(rx0,bY,(rw-10)*pr,12,6);ctx.fill();
     if(ready){txt(TL('Dokunuş')+': '+pc.taps+' / 5',rx0,bY+30,15,'#7dff8a','left',900);wrapTxtL('Yumurtaya 5 kez hafifçe dokun!',rx0,bY+54,rw-10,12,'#cdb48c',16);}else{txt(fmtT(d.dur-(Date.now()-d.t0)),rx0,bY+30,15,'#fff3d6','left',800);wrapTxtL('Kuluçka gerçek zamanla işler, oyun kapalıyken de.',rx0,bY+54,rw-10,11,'#cdb48c',15);}}
   else{txt(TL('MAKSİMUM SEVİYE'),rx0,bY+8,14,'#ffd36a','left',900);
@@ -6668,7 +6670,7 @@ const _dah498=drawAbilityHUD;drawAbilityHUD=function(){const r=_dah498.apply(thi
   drawSaddle((lab.pst[lab.act]||{}).sad||'deri',x,y+2,2.2);ctx.globalAlpha=1;if(!touch)txt(keyName(nkey('ride')),x,y+26,9,'#cdb48c','center',800);if(touch)btns.push({x:x-20,y:y-20,w:40,h:40,fn:toggleRide});return r;};
 
 Object.assign(I18N.en,{'Örümceğimsi (Akar)':'Arachnid (Mite)','Böcek (Yaprak biti)':'Insect (Aphid)','Böcek (Kınkanatlı)':'Insect (Beetle)','Böcek (Yarımkanatlı)':'Insect (True bug)','Böcek larvası':'Insect larva','Böcek (Zarkanatlı)':'Insect (Hymenoptera)','Yumuşakça (Karından bacaklı)':'Mollusc (Gastropod)','Böcek (Düzkanatlı)':'Insect (Orthoptera)','Çokayaklı (Kırkayak)':'Myriapod (Centipede)','Böcek':'Insect',
-  'Sıradan':'Common','Nadir':'Rare','Efsanevi':'Legendary','Yumurta':'Egg','Bebek':'Baby','Larva':'Larva','Yetişkin':'Adult','Savaşçı':'Warrior','Senyör':'Elder','Binek':'Mount','Usta':'Master',
+  'Sıradan':'Common','Nadir':'Rare','Efsanevi':'Legendary','Yumurta':'Egg','Bebek':'Baby','Larva':'Larva','Yetişkin':'Adult','Savaşçı':'Warrior','Senyör':'Elder','Binek':'Mount','Usta':'Master','Nimf':'Nymph','Genç':'Juvenile','Evcilin hareketsiz duruyor. Yarısında sırtı çatlayacak, sonunda kabuğunu atıp büyümüş olarak çıkacak.':'Your pet is lying still. Halfway through its back will crack, and at the end it sheds its skin and emerges bigger.',
   'Kristal Kırıntısı':'Crystal Crumbs','Yaprak Salatası':'Leaf Salad','Bal Lapası':'Honey Mash','Mantar Çorbası':'Mushroom Soup','Çiy Jölesi':'Dew Jelly','Bilim Burgeri':'Science Burger',
   'Deri Eyer':'Leather Saddle','Kraliyet Eyeri':'Royal Saddle','Bilim Eyeri':'Science Saddle','Yaprak Eyer':'Leaf Saddle',
   'yumurtası hazırlandı! 🥚 EVCİLLER sekmesinde kuluçkada.':'egg is ready! 🥚 Incubating in the PETS tab.','Çatlat!: ilk yumurtanı çatlat':'Crack!: hatch your first egg','Kendi Bineğim: bir evcili 40. seviyeye getir':'My Own Mount: raise a pet to level 40',
@@ -6774,7 +6776,7 @@ function drawMenu(){
   {const Sn=SEAS[SEASON.s];txt(Sn.ic+' '+Sn.n+(SEASON.yilbasi?' • YILBAŞI':SEASON.cadilar?' • CADILAR':''),p.x+16,p.y+22,12,Sn.c,'left',900);}
   txt('Zorluk: '+DIFF_N[SET.diff],p.x+w-16,p.y+22,12,DIFF_C[SET.diff],'right',900);
   const pul=.7+.3*Math.sin(time*5);ctx.globalAlpha=pul;txt(touch?'BAŞLAMAK İÇİN DOKUN':'BAŞLAMAK İÇİN BOŞLUK',cx,p.y+380,20,'#ffd36a','center',900);ctx.globalAlpha=1;
-  txt('v4.9.8  •  YENİ: Evciller yumurtadan çıkar! Besle, büyüt, 40. seviyede bin!',cx,p.y+406,Math.min(12,w/50),'#9fe6ff','center',700);
+  txt('v4.9.9  •  YENİ: Evciller yumurtadan çıkar! Larva ya da nimf... besle, büyüt, bin!',cx,p.y+406,Math.min(12,w/50),'#9fe6ff','center',700);
   if(extOK)txt(EXT_CREDIT,cx,VH-offY-14,12,'#cdb48c','center',600);
   const K=SKINS[skin],sy=p.y+282;
   ctx.fillStyle='rgba(255,255,255,.07)';rr(cx-150,sy-24,300,48,14);ctx.fill();
