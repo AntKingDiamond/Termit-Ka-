@@ -1,4 +1,4 @@
-TERMİT KAÇIŞI v4.9.10 — UYGULAMA PAKETİ
+TERMİT KAÇIŞI v4.9.11 — UYGULAMA PAKETİ
 =====================================
 
 Bu klasör, oyunun telefona kurulabilen uygulama (PWA) sürümüdür.
@@ -6,6 +6,7 @@ Bu klasör, oyunun telefona kurulabilen uygulama (PWA) sürümüdür.
 yatay ekran ayarı), sw.js (çevrimdışı çalışma), icon-192.png / icon-512.png
 (uygulama ikonu), cover.png (kapak / mağaza görseli).
 
+v4.9.11: Ana menüde boşta kalınca evcil gelir, koklar, kostümdeki oyuncuya sokulur ve uyur
 v4.9.10: Skritch deliği tavana bağlandı: kökler ve taşlarla tavan şeridi
 v4.9.9: Gerçekçi başkalaşım: larvalı türlerin bebeği kısa kurtçuk; yaprak biti, su kayıcısı, çekirge, akar Nimf; salyangoz ve kırkayak Genç
 v4.9.8: Evcil yumurtaları, kuluçka, 5 dokunuşla çatlatma, keşif sahnesi, mutfak ve bakım yeri, 40 seviye/6 aşama büyüme, eyer ve evcile binme (B)
