@@ -1,4 +1,4 @@
-TERMİT KAÇIŞI v4.9.16 — UYGULAMA PAKETİ
+TERMİT KAÇIŞI v5.0 — UYGULAMA PAKETİ
 =====================================
 
 Bu klasör, oyunun telefona kurulabilen uygulama (PWA) sürümüdür.
@@ -6,6 +6,7 @@ Bu klasör, oyunun telefona kurulabilen uygulama (PWA) sürümüdür.
 yatay ekran ayarı), sw.js (çevrimdışı çalışma), icon-192.png / icon-512.png
 (uygulama ikonu), cover.png (kapak / mağaza görseli).
 
+v5.0: BÜYÜK GÜNCELLEME 5.0: Bağ (Tsunami, Elektrik Teli, Baca İçi, İnsan Evi, Çimen Ormanı) + 4.9.x'teki tüm yenilikler
 v4.9.16: Bağ: Yüzeyde yaklaşan direkler ve ev, termit tsunamisi, Elektrik Teli, bacaya düşüş ve hapşırık, Baca İçi (ateşten kaç), bacadan İnsan Evi, kapı altından Çimen Ormanı
 v4.9.15: Batık Tünel'de ıslak burgerler: sık çıkar, alınca sürü sınıra kadar çekilir
 v4.9.14: Batık Tünel boşalınca: su böcekleri düşüp merakla geri çekilir, sarmaşıklar devrilir, kökler düşüp yere saplanır, sülükler yerde kıvranır
