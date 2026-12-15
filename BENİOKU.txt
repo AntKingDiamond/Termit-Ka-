@@ -1,4 +1,4 @@
-TERMİT KAÇIŞI v4.9.13 — UYGULAMA PAKETİ
+TERMİT KAÇIŞI v4.9.14 — UYGULAMA PAKETİ
 =====================================
 
 Bu klasör, oyunun telefona kurulabilen uygulama (PWA) sürümüdür.
@@ -6,6 +6,7 @@ Bu klasör, oyunun telefona kurulabilen uygulama (PWA) sürümüdür.
 yatay ekran ayarı), sw.js (çevrimdışı çalışma), icon-192.png / icon-512.png
 (uygulama ikonu), cover.png (kapak / mağaza görseli).
 
+v4.9.14: Batık Tünel boşalınca: su böcekleri düşüp merakla geri çekilir, sarmaşıklar devrilir, kökler düşüp yere saplanır, sülükler yerde kıvranır
 v4.9.13: Menü evcili ragdoll: tutulduğu yerden sarkar, sallanınca bükülür, fırlatılınca yuvarlanır, sonra kalkar
 v4.9.12: Menüdeki evcil sürüklenip fırlatılabilir: sallanır, düşer, seker, başı döner
 v4.9.11: Ana menüde boşta kalınca evcil gelir, koklar, kostümdeki oyuncuya sokulur ve uyur
