@@ -1,4 +1,4 @@
-TERMİT KAÇIŞI v5.4.2 — UYGULAMA PAKETİ
+TERMİT KAÇIŞI v5.4.3 — UYGULAMA PAKETİ
 =====================================
 
 Bu klasör, oyunun telefona kurulabilen uygulama (PWA) sürümüdür.
@@ -6,6 +6,7 @@ Bu klasör, oyunun telefona kurulabilen uygulama (PWA) sürümüdür.
 yatay ekran ayarı), sw.js (çevrimdışı çalışma), icon-192.png / icon-512.png
 (uygulama ikonu), cover.png (kapak / mağaza görseli).
 
+v5.4.3: Marul Doğrama: dikey ve çapraz kesim
 v5.4.2: Bölüm Seçici: Derinlik bölümleri (Gizli Duvar, Kurban Çukuru, Ölü Kökler, Desenli Alan)
 v5.4.1: Şapkalar artık antende değil, başta
 v5.4: Evcil şapkaları (8 şapka), çiftleştirme yuvası ve renk varyantları, gece-gündüz döngüsü

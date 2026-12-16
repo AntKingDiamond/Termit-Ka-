@@ -3964,7 +3964,7 @@ function drawLabMounts(x0,cy,iw,ch0){const cw=(iw-30)/4,ch=ch0-26;
     if(own)button(X+14,cy+ch-52,cw-28,38,'Açık ✓',true,()=>{});
     else{costChips(M.cost,mx,cy+ch-70);button(X+14,cy+ch-44,cw-28,34,'Evcilleştir',canPay(M.cost),()=>{if(!pay(M.cost)){labSay('Element yetmiyor!');sfx.warn&&sfx.warn();return;}lab.mounts.push(k);saveLab();labSay(M.n+' evcilleştirildi! 🐾');sfx.ach();});}});
   if(labMsgT<=0)txt('Binekler koşuda eyer olarak çıkar. Evcilleştirdiklerin karşına çıkar.',x0+iw/2,cy+ch+14,12,'#b9e39a','center',600);}
-Object.assign(I18N.en,{'v5.4.2  •  Bölüm Seçici artık Derinlik bölümlerini de gösteriyor':'v5.4.2  •  Level Select now shows the Depths stages too','Yetenek (R)':'Ability (R)','Çekirge':'Grasshopper','Bok Böceği':'Dung Beetle','Yusufçuk':'Dragonfly','Solucan':'Earthworm','ÇEKİRGE!':'GRASSHOPPER!','BOK BÖCEĞİ!':'DUNG BEETLE!','YUSUFÇUK!':'DRAGONFLY!','SOLUCAN!':'EARTHWORM!',
+Object.assign(I18N.en,{'v5.4.3  •  Marul Doğrama: artık dikey ve çapraz da kesebilirsin!':'v5.4.3  •  Lettuce Chop: now cut up-down and diagonally too!','Yetenek (R)':'Ability (R)','Çekirge':'Grasshopper','Bok Böceği':'Dung Beetle','Yusufçuk':'Dragonfly','Solucan':'Earthworm','ÇEKİRGE!':'GRASSHOPPER!','BOK BÖCEĞİ!':'DUNG BEETLE!','YUSUFÇUK!':'DRAGONFLY!','SOLUCAN!':'EARTHWORM!',
   'Dev zıplama  •  havada basılı tut: süzül':'Giant jumps  •  hold in the air: glide','Önündeki dev top yoldaki her şeyi ezer':'Its giant ball crushes everything in the way','Zıplamayı basılı tut: uç  •  suda oksijen bitmez':'Hold jump: fly  •  no oxygen loss in water','Aşağı tuşu: toprağa dal, engellerin altından geç':'Down: burrow underground, pass under obstacles',
   'BİNEKLER':'MOUNTS','Evcilleştir':'Tame','Açık ✓':'Unlocked ✓','Bindin ✓':'Ridden ✓','Henüz binmedin':'Not ridden yet','Binekler koşuda eyer olarak çıkar. Evcilleştirdiklerin karşına çıkar.':'Mounts appear as saddles during runs. Tamed mounts can show up.',
   'Bineğin kaçtı!':'Your mount ran away!','Binek yoruldu!':'Your mount got tired!','Kuzen buluşması! +50':'Cousin reunion! +50','TOP! +20':'BALL! +20','Toprak enerjisi bitti!':'Out of burrow energy!','evcilleştirildi! 🐾':'tamed! 🐾','Element yetmiyor!':'Not enough elements!',
@@ -7352,10 +7352,9 @@ function vegCutMove(x,y,tm){const M=mini;if(!M||M.k!=='marul'||M.end)return;M.tr
   const inside=(px,py)=>{const[lx,ly]=vegLocal(V,px,py);return lx*lx+(ly/.92)*(ly/.92)<V.R*V.R;};
   const now=inside(x,y),was=vegPrev?inside(vegPrev[0],vegPrev[1]):false;
   if(!was&&now&&vegPrev){vegIn={p:vegPrev,t:vegPrev[2]};}
-  if(was&&!now&&vegIn){const a=vegLocal(V,vegIn.p[0],vegIn.p[1]),b=vegLocal(V,x,y),dist=Math.hypot(x-vegIn.p[0],y-vegIn.p[1]),dtm=Math.max(.001,(tm-vegIn.t)/1000),sp=dist/dtm,horiz=Math.abs(x-vegIn.p[0])>Math.abs(y-vegIn.p[1])*.7;
+  if(was&&!now&&vegIn){const a=vegLocal(V,vegIn.p[0],vegIn.p[1]),b=vegLocal(V,x,y),dist=Math.hypot(x-vegIn.p[0],y-vegIn.p[1]),dtm=Math.max(.001,(tm-vegIn.t)/1000),sp=dist/dtm,horiz=true;
     if(dist>V.R*1.1&&sp>350&&horiz){const c=[a[0],a[1],b[0],b[1]];let I=0;for(const o of V.cuts)if(segX(c,o))I++;V.cuts.push(c);V.pieces+=1+I;M.shake=.12;noise(.08,.07,2600+Math.random()*800);tone('square',1300,700,.05,.03);
       const sx=(vegIn.p[0]+x)/2,sy=(vegIn.p[1]+y)/2;burst(sx,sy,8,V.k==='marul'?'190,240,150':'255,90,60',180,250,2.5,.4);M.msg='+'+(1+I);M.msgT=.5;}
-    else if(dist>V.R*1.1&&!horiz){M.msg=TL('Yatay kes! ← →');M.msgT=.8;}
     else if(dist>V.R*1.1&&sp<=350){M.msg=TL('Daha hızlı!');M.msgT=.8;}
     vegIn=null;}
   vegPrev=[x,y,tm];}
@@ -7377,19 +7376,19 @@ const _dmi53=drawMini;drawMini=function(){const M=mini;if(!M||M.k!=='marul')retu
   if(M.trail.length>1){ctx.lineCap='round';for(let i=1;i<M.trail.length;i++){const a=M.trail[i-1],b=M.trail[i];ctx.strokeStyle=`rgba(255,255,255,${Math.min(1,b.l*4)})`;ctx.lineWidth=2+b.l*20;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}}
   ctx.restore();
   if(M.msgT>0){ctx.globalAlpha=Math.min(1,M.msgT*2);txt(M.msg,cx,p.y+100,20,M.msg.startsWith('+')||/dilim/.test(M.msg)||/slice/.test(M.msg)?'#7dff8a':'#ffd8a0','center',900);ctx.globalAlpha=1;}
-  txt(touch?'Parmağını hızlıca sağa-sola kaydırarak kes!':'Fareye basılı tut ve hızlıca sağa-sola kaydırarak kes!',cx,p.y+H-50,12,'#e8d2ad','center',700);txt(TL('Domates: dilim başı ×2'),cx,p.y+H-30,11,'#ff9a7a','center',700);
+  txt(touch?'Parmağını hızlıca kaydırarak kes: yatay, dikey ya da çapraz!':'Fareye basılı tut ve hızlıca kaydırarak kes: yatay, dikey ya da çapraz!',cx,p.y+H-50,12,'#e8d2ad','center',700);txt(TL('Domates: dilim başı ×2'),cx,p.y+H-30,11,'#ff9a7a','center',700);
   if(M.end){const a=Math.min(.85,M.endT*2);ctx.fillStyle=`rgba(10,6,3,${a})`;rr(p.x,p.y,pw,H,18);ctx.fill();if(M.endT>.25){txt(M.score+' '+TL('DİLİM!'),cx,p.y+H*.32,40,'#ffd36a','center',900);txt(TL('En iyi tek doğrama')+': '+M.best+' '+TL('dilim'),cx,p.y+H*.32+40,13,'#cdb48c','center',700);
       const ks=Object.keys(M.rw||{});txt(ks.length?'Ödül: '+ks.map(k=>'+'+M.rw[k]+' '+(k==='c'?'kristal':ELEMS[k]?ELEMS[k].n:RESI[k]?RESI[k].n:k)).join('  '):'Bu sefer ödül yok',cx,p.y+H*.32+70,15,ks.length?'#7dff8a':'#cdb48c','center',800);
       button(cx-190,p.y+H*.6,180,46,'Tekrar Oyna',true,()=>startMini('marul'));button(cx+10,p.y+H*.6,180,46,'Laboratuvar',false,()=>{openLab();labTab=4;});}}};
 drawLabGames=function(x0,cy,iw,ch){mgDay();const n=3,gap=14,cw=(iw-gap*(n-1))/n;
-  [['burger','BURGER USTASI','Siparişe göre malzemeleri doğru sırayla diz. Her burger +2 sn! Ödül: kristal, özsu, Ham Bilim.',lmg.b],['match','İKSİR EŞLEŞTİRME','Kartları çevir, aynı elementleri eşleştir. Ödül: eşleştirdiğin elementler + kristal.',lmg.m],['marul','MARUL DOĞRAMA','Havaya fırlayan marulu 5 saniyede hızlıca sağa-sola kaydırarak doğra. Ne kadar çok dilim, o kadar ödül! Bazen domates gelir: ×2.',lmg.d]].forEach((g,i)=>{const X=x0+i*(cw+gap),mx=X+cw/2;ctx.fillStyle='rgba(255,255,255,.05)';rr(X,cy,cw,ch,14);ctx.fill();
+  [['burger','BURGER USTASI','Siparişe göre malzemeleri doğru sırayla diz. Her burger +2 sn! Ödül: kristal, özsu, Ham Bilim.',lmg.b],['match','İKSİR EŞLEŞTİRME','Kartları çevir, aynı elementleri eşleştir. Ödül: eşleştirdiğin elementler + kristal.',lmg.m],['marul','MARUL DOĞRAMA','Havaya fırlayan marulu 5 saniyede doğra: yatay, dikey, çapraz! Kesikler kesiştikçe dilim artar. Bazen domates gelir: ×2.',lmg.d]].forEach((g,i)=>{const X=x0+i*(cw+gap),mx=X+cw/2;ctx.fillStyle='rgba(255,255,255,.05)';rr(X,cy,cw,ch,14);ctx.fill();
     ctx.save();ctx.translate(mx,cy+80);if(i===0){ingDraw('ust',0,-30,100);ingDraw('marul',0,-16,100);ingDraw('peynir',0,-6,100);ingDraw('kofte',0,6,100);ingDraw('alt',0,18,100);}else if(i===1){for(let k=0;k<3;k++){ctx.save();ctx.translate((k-1)*44,0);ctx.rotate((k-1)*.15);ctx.fillStyle=k===1?'#f4ead8':'#5a2a9a';rr(-20,-28,40,56,8);ctx.fill();if(k===1)elemIcon('enerji',0,0,1.8);ctx.restore();}}
       else{vegDraw('marul',-12,0,40,Math.sin(time)*.2,{cuts:[[-40,-6,40,2],[-38,14,40,10]]});vegDraw('domates',36,18,20,0,null);ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=3;ctx.lineCap='round';const sw=(time*1.2)%1;ctx.beginPath();ctx.moveTo(-60+sw*20,-30+sw*10);ctx.lineTo(30+sw*20,-20+sw*10);ctx.stroke();}ctx.restore();
     txt(g[1],mx,cy+150,17,'#ffd36a','center',900);ctx.save();wrapTxt(g[2],mx,cy+176,cw-30,12,'#e8d2ad',16);ctx.restore();txt('Bugünkü ödüllü hak: '+Math.max(0,3-g[3])+'/3',mx,cy+ch-66,12,g[3]<3?'#7dff8a':'#cdb48c','center',800);
     button(X+20,cy+ch-50,cw-40,40,'Oyna',true,()=>startMini(g[0]));});};
-Object.assign(I18N.en,{'MARUL DOĞRAMA':'LETTUCE CHOP','Havaya fırlayan marulu 5 saniyede hızlıca sağa-sola kaydırarak doğra. Ne kadar çok dilim, o kadar ödül! Bazen domates gelir: ×2.':'Chop the lettuce flung into the air by swiping fast left and right within 5 seconds. More slices, more rewards! Sometimes a tomato shows up: ×2.',
+Object.assign(I18N.en,{'MARUL DOĞRAMA':'LETTUCE CHOP','Havaya fırlayan marulu 5 saniyede doğra: yatay, dikey, çapraz! Kesikler kesiştikçe dilim artar. Bazen domates gelir: ×2.':'Chop the flying lettuce within 5 seconds: across, up-down, diagonal! Crossing cuts make more slices. Sometimes a tomato shows up: ×2.',
   'dilim!':'slices!','Hiç kesmedin!':'No cuts at all!','Yatay kes! ← →':'Cut sideways! ← →','Daha hızlı!':'Faster!','Süre':'Time','sn':'s','Dilim':'Slices','Ödüllü oyun':'Rewarded game','hak kaldı bugün':'plays left today',
-  'Parmağını hızlıca sağa-sola kaydırarak kes!':'Swipe your finger fast left and right to cut!','Fareye basılı tut ve hızlıca sağa-sola kaydırarak kes!':'Hold the mouse button and swipe fast left and right to cut!','Domates: dilim başı ×2':'Tomato: ×2 per slice','DİLİM!':'SLICES!','En iyi tek doğrama':'Best single chop','dilim':'slices'});
+  'Parmağını hızlıca kaydırarak kes: yatay, dikey ya da çapraz!':'Swipe fast to cut: across, up-down or diagonal!','Fareye basılı tut ve hızlıca kaydırarak kes: yatay, dikey ya da çapraz!':'Hold the mouse button and swipe fast to cut: across, up-down or diagonal!','Domates: dilim başı ×2':'Tomato: ×2 per slice','DİLİM!':'SLICES!','En iyi tek doğrama':'Best single chop','dilim':'slices'});
 try{TLC.clear();}catch(e){}
 
 /* ---------- v5.4: Evcil şapkaları • Çiftleştirme • Gece-Gündüz ---------- */
@@ -7585,7 +7584,7 @@ function drawMenu(){
   {const Sn=SEAS[SEASON.s];txt(Sn.ic+' '+Sn.n+(SEASON.yilbasi?' • YILBAŞI':SEASON.cadilar?' • CADILAR':''),p.x+16,p.y+22,12,Sn.c,'left',900);}
   txt('Zorluk: '+DIFF_N[SET.diff],p.x+w-16,p.y+22,12,DIFF_C[SET.diff],'right',900);
   const pul=.7+.3*Math.sin(time*5);ctx.globalAlpha=(typeof SG!=='undefined'&&SG)?0:pul;txt(touch?'BAŞLAMAK İÇİN DOKUN':'BAŞLAMAK İÇİN BOŞLUK',cx,p.y+380,20,'#ffd36a','center',900);ctx.globalAlpha=1;
-  txt('v5.4.2  •  Bölüm Seçici artık Derinlik bölümlerini de gösteriyor',cx,p.y+406,Math.min(12,w/50),'#9fe6ff','center',700);
+  txt('v5.4.3  •  Marul Doğrama: artık dikey ve çapraz da kesebilirsin!',cx,p.y+406,Math.min(12,w/50),'#9fe6ff','center',700);
   if(extOK)txt(EXT_CREDIT,cx,VH-offY-14,12,'#cdb48c','center',600);
   const K=SKINS[skin],sy=p.y+282;
   ctx.fillStyle='rgba(255,255,255,.07)';rr(cx-150,sy-24,300,48,14);ctx.fill();
