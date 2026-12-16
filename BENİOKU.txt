@@ -1,4 +1,4 @@
-TERMİT KAÇIŞI v5.3 — UYGULAMA PAKETİ
+TERMİT KAÇIŞI v5.4 — UYGULAMA PAKETİ
 =====================================
 
 Bu klasör, oyunun telefona kurulabilen uygulama (PWA) sürümüdür.
@@ -6,6 +6,7 @@ Bu klasör, oyunun telefona kurulabilen uygulama (PWA) sürümüdür.
 yatay ekran ayarı), sw.js (çevrimdışı çalışma), icon-192.png / icon-512.png
 (uygulama ikonu), cover.png (kapak / mağaza görseli).
 
+v5.4: Evcil şapkaları (8 şapka), çiftleştirme yuvası ve renk varyantları, gece-gündüz döngüsü
 v5.3: Yeni mini oyun: Marul Doğrama (bazen domates ×2)
 v5.2: Gizli kod: BAŞLAMAK yazısını 5 sn tut, aşağı çek, harfler düşer; kod kutusuna... gizli
 v5.1: Gizli Bölüm Seçici: başlıktaki İ'nin noktasına tıkla, robot kollar ekranı getirir, geçtiğin bölümleri baştan başlamadan oyna
