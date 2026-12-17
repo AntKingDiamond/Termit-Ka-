@@ -3964,7 +3964,7 @@ function drawLabMounts(x0,cy,iw,ch0){const cw=(iw-30)/4,ch=ch0-26;
     if(own)button(X+14,cy+ch-52,cw-28,38,'Açık ✓',true,()=>{});
     else{costChips(M.cost,mx,cy+ch-70);button(X+14,cy+ch-44,cw-28,34,'Evcilleştir',canPay(M.cost),()=>{if(!pay(M.cost)){labSay('Element yetmiyor!');sfx.warn&&sfx.warn();return;}lab.mounts.push(k);saveLab();labSay(M.n+' evcilleştirildi! 🐾');sfx.ach();});}});
   if(labMsgT<=0)txt('Binekler koşuda eyer olarak çıkar. Evcilleştirdiklerin karşına çıkar.',x0+iw/2,cy+ch+14,12,'#b9e39a','center',600);}
-Object.assign(I18N.en,{'v5.4.3  •  Marul Doğrama: artık dikey ve çapraz da kesebilirsin!':'v5.4.3  •  Lettuce Chop: now cut up-down and diagonally too!','Yetenek (R)':'Ability (R)','Çekirge':'Grasshopper','Bok Böceği':'Dung Beetle','Yusufçuk':'Dragonfly','Solucan':'Earthworm','ÇEKİRGE!':'GRASSHOPPER!','BOK BÖCEĞİ!':'DUNG BEETLE!','YUSUFÇUK!':'DRAGONFLY!','SOLUCAN!':'EARTHWORM!',
+Object.assign(I18N.en,{'v5.5  •  Yeni müzikler: Tel, Baca ve Ev artık kendi şarkısını çalıyor!':'v5.5  •  New music: the Wire, Chimney and House now play their own songs!','Yetenek (R)':'Ability (R)','Çekirge':'Grasshopper','Bok Böceği':'Dung Beetle','Yusufçuk':'Dragonfly','Solucan':'Earthworm','ÇEKİRGE!':'GRASSHOPPER!','BOK BÖCEĞİ!':'DUNG BEETLE!','YUSUFÇUK!':'DRAGONFLY!','SOLUCAN!':'EARTHWORM!',
   'Dev zıplama  •  havada basılı tut: süzül':'Giant jumps  •  hold in the air: glide','Önündeki dev top yoldaki her şeyi ezer':'Its giant ball crushes everything in the way','Zıplamayı basılı tut: uç  •  suda oksijen bitmez':'Hold jump: fly  •  no oxygen loss in water','Aşağı tuşu: toprağa dal, engellerin altından geç':'Down: burrow underground, pass under obstacles',
   'BİNEKLER':'MOUNTS','Evcilleştir':'Tame','Açık ✓':'Unlocked ✓','Bindin ✓':'Ridden ✓','Henüz binmedin':'Not ridden yet','Binekler koşuda eyer olarak çıkar. Evcilleştirdiklerin karşına çıkar.':'Mounts appear as saddles during runs. Tamed mounts can show up.',
   'Bineğin kaçtı!':'Your mount ran away!','Binek yoruldu!':'Your mount got tired!','Kuzen buluşması! +50':'Cousin reunion! +50','TOP! +20':'BALL! +20','Toprak enerjisi bitti!':'Out of burrow energy!','evcilleştirildi! 🐾':'tamed! 🐾','Element yetmiyor!':'Not enough elements!',
@@ -7494,6 +7494,53 @@ Object.assign(I18N.en,{'Altın':'Golden','Buzul':'Glacier','Gül':'Rose','Gece':
   'Boş yuva yok! Önce yeni slot aç.':'No free slot! Unlock a new one first.','Yetersiz kaynak!':'Not enough resources!','Bu evcil dinleniyor.':'This pet is resting.','💞 Çiftleştir':'💞 Breed','GECE ÇÖKTÜ':'NIGHT FALLS','Ateşböcekleri yolunu aydınlatıyor...':'Fireflies light your way...','GÜN DOĞUYOR':'DAWN BREAKS','Karanlık çekiliyor!':'The darkness retreats!'});
 try{TLC.clear();}catch(e){}
 
+/* ---------- v5.5: Tel, Baca, Ev biyomlarına özgün müzikler ---------- */
+const NEWSONGS=[
+ {n:'Tel Cambazı',bpm:138,lead:69,lw:.125,bass:'drive',arp:1,buzz:1,dk:'x.......x.x.....',ds:'....x.......x...',dh:'.x.x.x.x.x.x.x.x',
+  M:['0 . 7 . 12 . 7 3','5 . 8 . 12 - 10 8','10 . 14 . 17 - 14 10','11 - 7 - 2 - . .','12 12 . 10 . 8 7 .','8 . 12 . 15 - 12 8','7 . 10 . 15 - 14 12','11 - 14 - 19 - . .'],
+  C:[[0,'m'],[5,'m'],[10,'M'],[7,'M'],[0,'m'],[8,'M'],[3,'M'],[7,'M']]},
+ {n:'Kor Ateşi',bpm:176,lead:64,lw:.125,bass:'drive16',arp:1,crackle:1,dk:'x.x...x.x.x...x.',ds:'....x.......x...',dh:'xxxxxxxxxxxxxxxx',
+  M:['0 1 4 . 7 . 4 1','1 . 5 . 8 . 5 .','0 1 4 5 7 8 7 4','5 - 4 - 1 - . .','12 . 8 . 5 . 8 12','13 - 12 - 8 - 5 .','7 8 7 4 1 . 4 7','13 - 12 - 13 - 12 .'],
+  C:[[0,'M'],[1,'M'],[0,'M'],[1,'M'],[5,'m'],[1,'M'],[0,'M'],[1,'M']]},
+ {n:'Halı Üstünde',bpm:126,lead:67,lw:.25,bass:'funk',swing:.15,arp:2,dk:'x.....x...x.....',ds:'....x.......x...',dh:'x.x.x.x.x.x.x.x.',
+  M:['7 . 4 . 0 . 4 7','9 - 7 . 4 . 2 .','5 . 9 . 12 . 9 5','7 - 11 . 14 . 10 .','12 . 11 . 12 . 7 .','11 - 7 . 4 . 7 .','9 . 12 . 9 . 5 2','7 - 5 - 2 - . .'],
+  C:[[0,'M'],[9,'m'],[5,'M'],[7,'D'],[0,'M'],[4,'m'],[5,'M'],[7,'D']]},
+ {n:'Süpürge Saldırısı',bpm:178,lead:62,lw:.125,bass:'drive16',arp:1,whir:1,dk:'x.x.x.x.x.x.x.x.',ds:'....x..x....x...',dh:'xxxxxxxxxxxxxxxx',
+  M:['0 0 12 . 0 0 10 .','0 0 8 . 7 . 3 .','10 . 14 . 17 . 14 10','7 . 11 . 14 . 11 7','12 . 12 15 12 . 10 8','7 . 10 . 15 . 14 12','8 . 12 . 15 - 17 15','14 - 11 - 7 - . .'],
+  C:[[0,'m'],[0,'m'],[10,'M'],[7,'M'],[0,'m'],[3,'M'],[8,'M'],[7,'M']]}
+];
+for(const S of NEWSONGS)S.T=S.M.map(b=>b.trim().split(/\s+/).map(t=>t==='.'?null:t==='-'?'-':+t));
+const SONG_WIRE=SONGS.length,SONG_FIRE=SONG_WIRE+1,SONG_HOUSE=SONG_WIRE+2,SONG_VAC=SONG_WIRE+3;
+NEWSONGS.forEach(s=>SONGS.push(s));
+/* biyoma özel doku: telde elektrik vızıltısı, bacada kor çıtırtısı, süpürgede motor uğultusu */
+const _pc55=playChip;playChip=function(S,st,t,dur){_pc55.apply(this,arguments);
+  try{const s=st%16;
+    if(S.buzz){if(s===0)mTone('sawtooth',mtof(S.lead-36),t,dur*15.5,.018);if(Math.random()<.04)mNoise(t,.05,.05,5200,'bandpass');}
+    if(S.crackle){if(Math.random()<.32)mNoise(t+Math.random()*dur,.012+Math.random()*.02,.03+Math.random()*.05,2500+Math.random()*4000);}
+    if(S.whir&&s===0){const f=mtof(S.lead-24);mTone('sawtooth',f,t,dur*16,.016,f*1.5);}
+  }catch(e){}};
+const _si55=songIndex;songIndex=function(){
+  if(state==='play'||state==='countdown'){
+    if(CH&&CH.ph==='wire')return SONG_WIRE;
+    if(CH&&CH.ph==='fire')return SONG_FIRE;
+    if(house)return house.ph==='boss'&&!house.dead?SONG_VAC:SONG_HOUSE;}
+  return _si55.apply(this,arguments);};
+/* "şimdi çalıyor" etiketi: zincir biyomlarına girerken */
+let np55=null,npLast55=-1;
+function songToast55(i){np55={n:SONGS[i].n,l:3.2};}
+const _up55=update;update=function(dt){const r=_up55.apply(this,arguments);
+  try{const i=state==='play'?songIndex():-1;if((i===SONG_WIRE||i===SONG_FIRE||i===SONG_HOUSE||i===SONG_VAC)&&i!==npLast55)songToast55(i);npLast55=i;
+    if(np55){np55.l-=dt;if(np55.l<=0)np55=null;}}catch(e){}return r;};
+const _hud55=drawHUD;drawHUD=function(){const r=_hud55.apply(this,arguments);
+  if(np55&&state==='play'){try{const a=clamp(Math.min(np55.l,3.2-np55.l)*3,0,1),t=TL('♪ '+np55.n);ctx.save();ctx.globalAlpha=a;
+    ctx.font=`800 15px ${FONT}`;const w=ctx.measureText(t).width+28,x=W/2-w/2,y=104;
+    ctx.fillStyle='rgba(20,14,8,.72)';ctx.beginPath();ctx.roundRect(x,y,w,26,13);ctx.fill();ctx.strokeStyle='rgba(255,211,106,.8)';ctx.lineWidth=1.5;ctx.stroke();
+    txt(t,W/2,y+13.5,15,'#ffd36a','center',800);ctx.restore();}catch(e){}}
+  return r;};
+Object.assign(I18N.en,{'Tel Cambazı':'Wire Walker','Kor Ateşi':'Ember Fire','Halı Üstünde':'On the Carpet','Süpürge Saldırısı':'Vacuum Attack',
+  '♪ Tel Cambazı':'♪ Wire Walker','♪ Kor Ateşi':'♪ Ember Fire','♪ Halı Üstünde':'♪ On the Carpet','♪ Süpürge Saldırısı':'♪ Vacuum Attack'});
+try{TLC.clear();}catch(e){}
+
 /* ---------- HUD & screens ---------- */
 function txt(t,x,y,size,col,align,wt){t=TL(t);ctx.font=`${wt||800} ${size}px ${FONT}`;ctx.textAlign=align||'left';ctx.textBaseline='middle';ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillText(t,x+2,y+2);ctx.fillStyle=col;ctx.fillText(t,x,y);}
 function crystalIcon(x,y){ctx.fillStyle='#8fd3ff';ctx.beginPath();ctx.moveTo(x,y-8);ctx.lineTo(x+8,y);ctx.lineTo(x,y+8);ctx.lineTo(x-8,y);ctx.closePath();ctx.fill();ctx.fillStyle='#e6a8ff';ctx.beginPath();ctx.moveTo(x,y-4);ctx.lineTo(x+4,y);ctx.lineTo(x,y+4);ctx.lineTo(x-4,y);ctx.closePath();ctx.fill();}
@@ -7584,7 +7631,7 @@ function drawMenu(){
   {const Sn=SEAS[SEASON.s];txt(Sn.ic+' '+Sn.n+(SEASON.yilbasi?' • YILBAŞI':SEASON.cadilar?' • CADILAR':''),p.x+16,p.y+22,12,Sn.c,'left',900);}
   txt('Zorluk: '+DIFF_N[SET.diff],p.x+w-16,p.y+22,12,DIFF_C[SET.diff],'right',900);
   const pul=.7+.3*Math.sin(time*5);ctx.globalAlpha=(typeof SG!=='undefined'&&SG)?0:pul;txt(touch?'BAŞLAMAK İÇİN DOKUN':'BAŞLAMAK İÇİN BOŞLUK',cx,p.y+380,20,'#ffd36a','center',900);ctx.globalAlpha=1;
-  txt('v5.4.3  •  Marul Doğrama: artık dikey ve çapraz da kesebilirsin!',cx,p.y+406,Math.min(12,w/50),'#9fe6ff','center',700);
+  txt('v5.5  •  Yeni müzikler: Tel, Baca ve Ev artık kendi şarkısını çalıyor!',cx,p.y+406,Math.min(12,w/50),'#9fe6ff','center',700);
   if(extOK)txt(EXT_CREDIT,cx,VH-offY-14,12,'#cdb48c','center',600);
   const K=SKINS[skin],sy=p.y+282;
   ctx.fillStyle='rgba(255,255,255,.07)';rr(cx-150,sy-24,300,48,14);ctx.fill();
