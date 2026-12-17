@@ -1,4 +1,4 @@
-TERMİT KAÇIŞI v5.7 — UYGULAMA PAKETİ
+TERMİT KAÇIŞI v5.8 — UYGULAMA PAKETİ
 =====================================
 
 Bu klasör, oyunun telefona kurulabilen uygulama (PWA) sürümüdür.
@@ -6,6 +6,7 @@ Bu klasör, oyunun telefona kurulabilen uygulama (PWA) sürümüdür.
 yatay ekran ayarı), sw.js (çevrimdışı çalışma), icon-192.png / icon-512.png
 (uygulama ikonu), cover.png (kapak / mağaza görseli).
 
+v5.8: Kâbus Skritch
 v5.7: Analiz makinesi
 v5.6: Bölüm Yıldızları
 v5.5: Yeni müzikler: Tel, Baca, Ev, Süpürge
