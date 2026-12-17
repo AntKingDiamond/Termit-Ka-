@@ -3964,7 +3964,7 @@ function drawLabMounts(x0,cy,iw,ch0){const cw=(iw-30)/4,ch=ch0-26;
     if(own)button(X+14,cy+ch-52,cw-28,38,'Açık ✓',true,()=>{});
     else{costChips(M.cost,mx,cy+ch-70);button(X+14,cy+ch-44,cw-28,34,'Evcilleştir',canPay(M.cost),()=>{if(!pay(M.cost)){labSay('Element yetmiyor!');sfx.warn&&sfx.warn();return;}lab.mounts.push(k);saveLab();labSay(M.n+' evcilleştirildi! 🐾');sfx.ach();});}});
   if(labMsgT<=0)txt('Binekler koşuda eyer olarak çıkar. Evcilleştirdiklerin karşına çıkar.',x0+iw/2,cy+ch+14,12,'#b9e39a','center',600);}
-Object.assign(I18N.en,{'v5.5  •  Yeni müzikler: Tel, Baca ve Ev artık kendi şarkısını çalıyor!':'v5.5  •  New music: the Wire, Chimney and House now play their own songs!','Yetenek (R)':'Ability (R)','Çekirge':'Grasshopper','Bok Böceği':'Dung Beetle','Yusufçuk':'Dragonfly','Solucan':'Earthworm','ÇEKİRGE!':'GRASSHOPPER!','BOK BÖCEĞİ!':'DUNG BEETLE!','YUSUFÇUK!':'DRAGONFLY!','SOLUCAN!':'EARTHWORM!',
+Object.assign(I18N.en,{'v5.6  •  Bölüm Yıldızları: her bölümde 3 yıldız topla!':'v5.6  •  Level Stars: collect 3 stars in every level!','Yetenek (R)':'Ability (R)','Çekirge':'Grasshopper','Bok Böceği':'Dung Beetle','Yusufçuk':'Dragonfly','Solucan':'Earthworm','ÇEKİRGE!':'GRASSHOPPER!','BOK BÖCEĞİ!':'DUNG BEETLE!','YUSUFÇUK!':'DRAGONFLY!','SOLUCAN!':'EARTHWORM!',
   'Dev zıplama  •  havada basılı tut: süzül':'Giant jumps  •  hold in the air: glide','Önündeki dev top yoldaki her şeyi ezer':'Its giant ball crushes everything in the way','Zıplamayı basılı tut: uç  •  suda oksijen bitmez':'Hold jump: fly  •  no oxygen loss in water','Aşağı tuşu: toprağa dal, engellerin altından geç':'Down: burrow underground, pass under obstacles',
   'BİNEKLER':'MOUNTS','Evcilleştir':'Tame','Açık ✓':'Unlocked ✓','Bindin ✓':'Ridden ✓','Henüz binmedin':'Not ridden yet','Binekler koşuda eyer olarak çıkar. Evcilleştirdiklerin karşına çıkar.':'Mounts appear as saddles during runs. Tamed mounts can show up.',
   'Bineğin kaçtı!':'Your mount ran away!','Binek yoruldu!':'Your mount got tired!','Kuzen buluşması! +50':'Cousin reunion! +50','TOP! +20':'BALL! +20','Toprak enerjisi bitti!':'Out of burrow energy!','evcilleştirildi! 🐾':'tamed! 🐾','Element yetmiyor!':'Not enough elements!',
@@ -7541,6 +7541,73 @@ Object.assign(I18N.en,{'Tel Cambazı':'Wire Walker','Kor Ateşi':'Ember Fire','H
   '♪ Tel Cambazı':'♪ Wire Walker','♪ Kor Ateşi':'♪ Ember Fire','♪ Halı Üstünde':'♪ On the Carpet','♪ Süpürge Saldırısı':'♪ Vacuum Attack'});
 try{TLC.clear();}catch(e){}
 
+/* ---------- v5.6: Bölüm Yıldızları (★ bitir • ★ hasarsız • ★ kristal/süre) ---------- */
+const STAR_CR={b0:55,b1:50,b2:40,b3:40,b4:40,b5:40,b6:40,b7:40,b8:150,b9:45,wire:10,fire:20,house:25,b10:80,b11:80};
+const STAR_DT={d0:90,d1:120,d2:120,d3:240};
+let STARS=(()=>{try{return JSON.parse(localStorage.getItem('tkStars')||'{}')||{};}catch(e){return {};}})();
+function starsSave(){try{localStorage.setItem('tkStars',JSON.stringify(STARS));}catch(e){}}
+function starsOf(k){return STARS[k]||[0,0,0];}
+function starsTotal(){let n=0;for(const k in STARS)n+=STARS[k].reduce((a,b)=>a+(b?1:0),0);return n;}
+function starGoal(k){return STAR_CR[k]!==undefined?TL('{n} kristal').replace('{n}',STAR_CR[k]):STAR_DT[k]!==undefined?TL('{n} sn altında').replace('{n}',STAR_DT[k]):'';}
+let ST56=null,fresh56=false,stQ56=[];
+function segKey56(){
+  if(state==='deep'&&deep){if(deep.reg<0)return null;return 'd'+Math.min(3,deep.reg);}
+  if(state!=='play')return null;
+  if(CH&&(CH.ph==='wire'||CH.ph==='fire'))return CH.ph;
+  if(house||(CH&&CH.ph==='house'))return 'house';
+  return 'b'+biomeCur;}
+function segNew56(k,full){ST56={k,full,hits:0,cr0:crystals,t:0};}
+function segFinish56(S){if(!S||!S.full||!S.k)return;
+  const got=[1,S.hits===0?1:0,STAR_CR[S.k]!==undefined?(crystals-S.cr0>=STAR_CR[S.k]?1:0):STAR_DT[S.k]!==undefined?(S.t<=STAR_DT[S.k]?1:0):0];
+  const old=starsOf(S.k).slice(),nu=old.map((v,i)=>v||got[i]?1:0);let n=0;const names=['Bitirdin','Hasarsız','Hedef'];
+  nu.forEach((v,i)=>{if(v&&!old[i]){n++;stQ56.push({k:S.k,i,l:3.2});}});
+  if(!n)return;STARS[S.k]=nu;starsSave();
+  try{grant({c:20*n});if(nu.every(v=>v)&&!old.every(v=>v))grant({sci:1});}catch(e){}
+  try{tone('triangle',880,1320,.14,.06);tone('triangle',1320,1760,.18,.05,.12);}catch(e){}}
+const _st56=start;start=function(){const r=_st56.apply(this,arguments);ST56=null;fresh56=true;stQ56=[];return r;};
+const _cp56=startFromCP;startFromCP=function(){const r=_cp56.apply(this,arguments);fresh56=false;ST56=null;return r;};
+const _dr56=typeof deepRespawn==='function'?deepRespawn:null;if(_dr56)deepRespawn=function(){const r=_dr56.apply(this,arguments);if(ST56)ST56.full=false;return r;};
+const _sfh56=sfx.hit;sfx.hit=function(){if(ST56&&(state==='play'||state==='deep'))ST56.hits++;return _sfh56.apply(this,arguments);};
+const _up56=update;update=function(dt){const r=_up56.apply(this,arguments);
+  try{
+    if(state==='over'||state==='menu'){ST56=null;fresh56=false;}
+    else{const k=segKey56();
+      if(k){if(!ST56){segNew56(k,fresh56);fresh56=false;}
+        else if(k!==ST56.k){segFinish56(ST56);segNew56(k,true);}
+        ST56.t+=dt;}
+      if(state==='deep'&&deep){if(deep.dead&&ST56)ST56.full=false;if(deep.mode==='win'&&ST56&&ST56.k==='d3'&&!ST56.done){ST56.done=1;segFinish56(ST56);ST56.full=false;}}}
+    for(const q of stQ56)q.l-=dt;stQ56=stQ56.filter(q=>q.l>0);
+  }catch(e){}return r;};
+function drawStar56(x,y,r,on,col){ctx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr2=i%2?r*.45:r;ctx.lineTo(x+Math.cos(a)*rr2,y+Math.sin(a)*rr2);}ctx.closePath();
+  ctx.fillStyle=on?(col||'#ffd36a'):'rgba(0,0,0,.35)';ctx.fill();ctx.lineWidth=1.2;ctx.strokeStyle=on?'#fff3c0':'rgba(191,255,200,.35)';ctx.stroke();}
+const _hud56=drawHUD;drawHUD=function(){const r=_hud56.apply(this,arguments);
+  if(stQ56.length&&(state==='play'||state==='deep')){try{const q=stQ56[0],a=clamp(Math.min(q.l,3.2-q.l)*3,0,1),Lv=LVL.find(L=>L.k===q.k);
+    const lab2=[TL('Bölümü bitirdin'),TL('Hiç hasar almadın'),q.k.startsWith('d')?TL('Süre hedefi'):TL('Kristal hedefi')][q.i];
+    const t1=TL('YENİ YILDIZ!'),t2=(Lv?TL(Lv.n):'')+' — '+lab2;ctx.save();ctx.globalAlpha=a;ctx.font=`700 13px ${FONT}`;const w=Math.max(220,ctx.measureText(t2).width+70),x=14-(1-a)*40,y=146;
+    ctx.fillStyle='rgba(20,14,8,.8)';ctx.beginPath();ctx.roundRect(x,y,w,46,12);ctx.fill();ctx.strokeStyle='#ffd36a';ctx.lineWidth=2;ctx.stroke();
+    const sp=1+Math.max(0,q.l-2.8)*1.5;ctx.save();ctx.translate(x+26,y+23);ctx.scale(sp,sp);drawStar56(0,0,13,true);ctx.restore();
+    txt(t1,x+46,y+15,15,'#ffd36a','left',900);txt(t2,x+46,y+33,12,'#fff3d6','left',700);txt('+20',x+w-12,y+23,13,'#9fe6ff','right',800);ctx.restore();}catch(e){}}
+  return r;};
+var mouse={x:-1e4,y:-1e4};
+try{cv.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const ex=ROT?e.clientY:e.clientX,ey=ROT?innerWidth-e.clientX:e.clientY;mouse.x=ex*DPR/S;mouse.y=ey*DPR/S-offY;});cv.addEventListener('pointerleave',()=>{mouse.x=mouse.y=-1e4;});}catch(e){}
+/* Bölüm Seçici: kartlarda yıldızlar, toplam ve hedef satırı */
+const _lc56=lvContent;lvContent=function(M,a){_lc56.apply(this,arguments);
+  try{const x0=M.sx+18,y0=M.sy+14,w=M.sw-36,per=5,gap=8,cw=(w-(per-1)*gap)/per,rows=Math.ceil(LVL.length/per),ch=Math.min(74,(M.sh-82)/rows-gap);ctx.globalAlpha=a;
+    const tot=starsTotal(),max=LVL.length*3;ctx.font=`900 16px ${FONT}`;const tw=ctx.measureText(TL('▣ BÖLÜM SEÇİCİ')).width;drawStar56(x0+tw+22,y0+10,8,true);txt(tot+' / '+max,x0+tw+34,y0+10,13,'#ffd36a','left',900);
+    let hov=null;
+    LVL.forEach((Lv,i)=>{if(!lvSeen.has(Lv.k))return;const c=i%per,r=Math.floor(i/per),X=x0+c*(cw+gap),Y=y0+30+r*(ch+gap),s=starsOf(Lv.k);
+      for(let j=0;j<3;j++)drawStar56(X+cw-34+j*12,Y+12,5.2,!!s[j],j===2&&s.every(v=>v)?'#ffe9a0':null);
+      if(s.every(v=>v)){ctx.strokeStyle='rgba(255,211,106,.85)';ctx.lineWidth=2;rr(X+1,Y+1,cw-2,ch-2,7);ctx.stroke();}
+      if(typeof mouse!=='undefined'&&mouse&&mouse.x>X&&mouse.x<X+cw&&mouse.y>Y&&mouse.y<Y+ch)hov=Lv;});
+    if(hov){const s=starsOf(hov.k),g=[TL('Bitir'),TL('Hasarsız'),starGoal(hov.k)],ly=y0+10;ctx.font=`800 11px ${FONT}`;
+      const parts=g.map(t=>ctx.measureText(t).width+20),W2=parts.reduce((p,q)=>p+q,0)+12*2;let x=x0+w-W2;
+      ctx.font=`600 11px ${FONT}`;const sw0=ctx.measureText(TL('Geçtiğin bölümleri baştan başlamadan tekrar oyna')).width+8,cx0=Math.min(x-6,x0+w-sw0);ctx.fillStyle='#03110a';ctx.fillRect(cx0,ly-9,x0+w-cx0+4,18);ctx.font=`800 11px ${FONT}`;
+      g.forEach((t,j)=>{drawStar56(x+6,ly,6,!!s[j]);txt(t,x+15,ly,11,s[j]?'#ffd36a':'#bfffc8','left',800);x+=parts[j]+12;});}
+    ctx.globalAlpha=1;}catch(e){ctx.globalAlpha=1;}};
+Object.assign(I18N.en,{'{n} kristal':'{n} crystals','{n} sn altında':'under {n} s','Bitirdin':'Finished','Hasarsız':'No damage','Hedef':'Goal','Bitir':'Finish',
+  'Bölümü bitirdin':'Level finished','Hiç hasar almadın':'No damage taken','Süre hedefi':'Time goal','Kristal hedefi':'Crystal goal','YENİ YILDIZ!':'NEW STAR!'});
+try{TLC.clear();}catch(e){}
+
 /* ---------- HUD & screens ---------- */
 function txt(t,x,y,size,col,align,wt){t=TL(t);ctx.font=`${wt||800} ${size}px ${FONT}`;ctx.textAlign=align||'left';ctx.textBaseline='middle';ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillText(t,x+2,y+2);ctx.fillStyle=col;ctx.fillText(t,x,y);}
 function crystalIcon(x,y){ctx.fillStyle='#8fd3ff';ctx.beginPath();ctx.moveTo(x,y-8);ctx.lineTo(x+8,y);ctx.lineTo(x,y+8);ctx.lineTo(x-8,y);ctx.closePath();ctx.fill();ctx.fillStyle='#e6a8ff';ctx.beginPath();ctx.moveTo(x,y-4);ctx.lineTo(x+4,y);ctx.lineTo(x,y+4);ctx.lineTo(x-4,y);ctx.closePath();ctx.fill();}
@@ -7631,7 +7698,7 @@ function drawMenu(){
   {const Sn=SEAS[SEASON.s];txt(Sn.ic+' '+Sn.n+(SEASON.yilbasi?' • YILBAŞI':SEASON.cadilar?' • CADILAR':''),p.x+16,p.y+22,12,Sn.c,'left',900);}
   txt('Zorluk: '+DIFF_N[SET.diff],p.x+w-16,p.y+22,12,DIFF_C[SET.diff],'right',900);
   const pul=.7+.3*Math.sin(time*5);ctx.globalAlpha=(typeof SG!=='undefined'&&SG)?0:pul;txt(touch?'BAŞLAMAK İÇİN DOKUN':'BAŞLAMAK İÇİN BOŞLUK',cx,p.y+380,20,'#ffd36a','center',900);ctx.globalAlpha=1;
-  txt('v5.5  •  Yeni müzikler: Tel, Baca ve Ev artık kendi şarkısını çalıyor!',cx,p.y+406,Math.min(12,w/50),'#9fe6ff','center',700);
+  txt('v5.6  •  Bölüm Yıldızları: her bölümde 3 yıldız topla!',cx,p.y+406,Math.min(12,w/50),'#9fe6ff','center',700);
   if(extOK)txt(EXT_CREDIT,cx,VH-offY-14,12,'#cdb48c','center',600);
   const K=SKINS[skin],sy=p.y+282;
   ctx.fillStyle='rgba(255,255,255,.07)';rr(cx-150,sy-24,300,48,14);ctx.fill();
