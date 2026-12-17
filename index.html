@@ -3965,7 +3965,7 @@ function drawLabMounts(x0,cy,iw,ch0){const cw=(iw-30)/4,ch=ch0-26;
     if(own)button(X+14,cy+ch-52,cw-28,38,'Açık ✓',true,()=>{});
     else{costChips(M.cost,mx,cy+ch-70);button(X+14,cy+ch-44,cw-28,34,'Evcilleştir',canPay(M.cost),()=>{if(!pay(M.cost)){labSay('Element yetmiyor!');sfx.warn&&sfx.warn();return;}lab.mounts.push(k);saveLab();labSay(M.n+' evcilleştirildi! 🐾');sfx.ach();});}});
   if(labMsgT<=0)txt('Binekler koşuda eyer olarak çıkar. Evcilleştirdiklerin karşına çıkar.',x0+iw/2,cy+ch+14,12,'#b9e39a','center',600);}
-Object.assign(I18N.en,{'v5.11  •  Her kostüme özel ragdoll! Kâbus Skritch yere vurunca platformlar çöküyor.':'v5.11  •  A ragdoll for every costume! Nightmare Skritch slams the ground and the platforms collapse.','Yetenek (R)':'Ability (R)','Çekirge':'Grasshopper','Bok Böceği':'Dung Beetle','Yusufçuk':'Dragonfly','Solucan':'Earthworm','ÇEKİRGE!':'GRASSHOPPER!','BOK BÖCEĞİ!':'DUNG BEETLE!','YUSUFÇUK!':'DRAGONFLY!','SOLUCAN!':'EARTHWORM!',
+Object.assign(I18N.en,{'v5.12  •  Ragdoll artık gerçek boyda ve kıyafetlerinle!':'v5.12  •  Ragdolls are now full size and wear your outfit!','Yetenek (R)':'Ability (R)','Çekirge':'Grasshopper','Bok Böceği':'Dung Beetle','Yusufçuk':'Dragonfly','Solucan':'Earthworm','ÇEKİRGE!':'GRASSHOPPER!','BOK BÖCEĞİ!':'DUNG BEETLE!','YUSUFÇUK!':'DRAGONFLY!','SOLUCAN!':'EARTHWORM!',
   'Dev zıplama  •  havada basılı tut: süzül':'Giant jumps  •  hold in the air: glide','Önündeki dev top yoldaki her şeyi ezer':'Its giant ball crushes everything in the way','Zıplamayı basılı tut: uç  •  suda oksijen bitmez':'Hold jump: fly  •  no oxygen loss in water','Aşağı tuşu: toprağa dal, engellerin altından geç':'Down: burrow underground, pass under obstacles',
   'BİNEKLER':'MOUNTS','Evcilleştir':'Tame','Açık ✓':'Unlocked ✓','Bindin ✓':'Ridden ✓','Henüz binmedin':'Not ridden yet','Binekler koşuda eyer olarak çıkar. Evcilleştirdiklerin karşına çıkar.':'Mounts appear as saddles during runs. Tamed mounts can show up.',
   'Bineğin kaçtı!':'Your mount ran away!','Binek yoruldu!':'Your mount got tired!','Kuzen buluşması! +50':'Cousin reunion! +50','TOP! +20':'BALL! +20','Toprak enerjisi bitti!':'Out of burrow energy!','evcilleştirildi! 🐾':'tamed! 🐾','Element yetmiyor!':'Not enough elements!',
@@ -8071,6 +8071,46 @@ const _ab511=drawArenaBack;drawArenaBack=function(){const r=_ab511.apply(this,ar
 const _nc511=nmCollapse;nmCollapse=function(S){for(const p of skrPlats())if(p.cl){delete p.cl;}return _nc511.apply(this,arguments);};
 const _npr511=nmPlatsReset;nmPlatsReset=function(){try{for(const p of skrPlats())delete p.cl;}catch(e){}return _npr511.apply(this,arguments);};
 
+/* ---------- v5.12: Ragdoll gerçek boyda + kıyafetler (şapka, sırt eşyası, üst/alt/ayakkabı, kostüm başlığı) ---------- */
+const _rgm512=rgMake;rgMake=function(x,y,dir,pw){const R=_rgm512.apply(this,arguments);R.face=dir<0?-1:1;try{R.hat=curHat();}catch(e){R.hat='';}try{R.back=(curOutfit()||{}).back||'';}catch(e){R.back='';}return R;};
+function rgFrame(o,t,f){const a=Math.atan2(t.y-o.y,t.x-o.x)+Math.PI/2;ctx.translate(o.x,o.y);ctx.rotate(a);ctx.scale(f,1);}
+rgDrawHum=function(R){const J=R.J,p=R.p,I=R.I,K=I.K,f=R.face||1,OL='rgba(30,16,8,.55)';const P2=K.pants||'#34436a',P2d=K.pants2||shadeHex(P2,-.25),S1=K.shirt,S2=K.shirt2||shadeHex(S1,-.25);
+  const s0=SHOE_C,s1=SOLE_C;SHOE_C=I.shoe;SOLE_C=I.sole;
+  const leg=(k,ft,col,back)=>{rgLimb(p[J.pel],p[k],p[ft],7.4,col,OL);ctx.strokeStyle=back?'rgba(255,255,255,.05)':'rgba(255,255,255,.16)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(p[J.pel].x-1.5,p[J.pel].y);ctx.lineTo(p[k].x-1.5,p[k].y);ctx.lineTo(p[ft].x-1.5,p[ft].y);ctx.stroke();
+    const a=Math.atan2(p[ft].y-p[k].y,p[ft].x-p[k].x);ctx.save();ctx.translate(p[ft].x,p[ft].y);ctx.rotate(a-Math.PI/2);ctx.scale(f,1);
+    ctx.fillStyle=SHOE_C?(back?shadeHex(SHOE_C,-.35):SHOE_C):(back?'#1e120a':'#2e1c10');rr(-4.5,-3.5,13,7,3.2);ctx.fill();ctx.strokeStyle=OL;ctx.lineWidth=1;rr(-4.5,-3.5,13,7,3.2);ctx.stroke();
+    ctx.fillStyle=SOLE_C?(back?shadeHex(SOLE_C,-.3):SOLE_C):(back?'#4a3a2e':'#6e5644');rr(-5,1.8,14.5,2.6,1.3);ctx.fill();ctx.restore();};
+  const arm=(e,h,col,back)=>{const n=p[J.neck];ctx.lineCap='round';ctx.strokeStyle=OL;ctx.lineWidth=6.6;ctx.beginPath();ctx.moveTo(n.x,n.y);ctx.lineTo(p[e].x,p[e].y);ctx.lineTo(p[h].x,p[h].y);ctx.stroke();
+    ctx.strokeStyle=back?shadeHex(SKIN.m,-.15):SKIN.m;ctx.lineWidth=4.6;ctx.beginPath();ctx.moveTo(p[e].x,p[e].y);ctx.lineTo(p[h].x,p[h].y);ctx.stroke();
+    ctx.strokeStyle=col;ctx.lineWidth=5.4;ctx.beginPath();ctx.moveTo(n.x,n.y);ctx.lineTo(p[e].x+(p[e].x-n.x)*.12,p[e].y+(p[e].y-n.y)*.12);ctx.stroke();
+    ctx.fillStyle=back?shadeHex(SKIN.b,-.15):SKIN.b;ctx.beginPath();ctx.arc(p[h].x,p[h].y,3.3,0,7);ctx.fill();ctx.strokeStyle=OL;ctx.lineWidth=.9;ctx.stroke();};
+  try{
+  leg(J.kR,J.fR,P2d,true);arm(J.eR,J.hR,S2,true);
+  // gövde çerçevesi: kalça (0,-25) → boyun yukarıda
+  ctx.save();rgFrame(p[J.pel],p[J.neck],f);ctx.translate(0,25);
+  try{backGear(K);}catch(e){}if(R.back){try{drawBackItem(R.back,time*6,true,false,false);}catch(e){}}
+  const tp=()=>{ctx.beginPath();ctx.moveTo(-6,-24);ctx.quadraticCurveTo(-7.5,-35,-4.5,-44);ctx.quadraticCurveTo(2,-48,9,-45);ctx.quadraticCurveTo(11,-34,7,-24);ctx.closePath();};
+  const tg=ctx.createLinearGradient(-7,0,11,0);tg.addColorStop(0,S2);tg.addColorStop(.6,S1);tg.addColorStop(1,shadeHex(S1,.12));ctx.fillStyle=tg;tp();ctx.fill();ctx.strokeStyle=OL;ctx.lineWidth=2;tp();ctx.stroke();
+  ctx.fillStyle=P2;rr(-6.5,-27.5,14,5,2);ctx.fill();ctx.fillStyle='#4a2c14';ctx.fillRect(-6.5,-28.5,14,2.6);
+  if(R.back==='jetpack'||R.back==='kanat'){try{drawBackItem(R.back,time*6,true,false,true);}catch(e){}}
+  ctx.restore();
+  // kafa
+  const n=p[J.neck],hd=p[J.head];ctx.save();rgFrame(n,hd,f);const hl=Math.hypot(hd.x-n.x,hd.y-n.y);ctx.translate(0,-hl);
+  ctx.fillStyle=SKIN.d;rr(-3,4,6,6,2);ctx.fill();
+  ctx.fillStyle=OL;ctx.beginPath();ctx.arc(0,0,9.6,0,7);ctx.fill();const hg=ctx.createRadialGradient(2,-3,1,0,0,9.5);hg.addColorStop(0,SKIN.l);hg.addColorStop(.55,SKIN.b);hg.addColorStop(1,SKIN.m);ctx.fillStyle=hg;ctx.beginPath();ctx.arc(0,0,8.7,0,7);ctx.fill();
+  ctx.fillStyle='#5a3418';ctx.beginPath();ctx.moveTo(-9,-2);ctx.quadraticCurveTo(-9.5,5,-5,6);ctx.quadraticCurveTo(-6,1,-3,-2);ctx.closePath();ctx.fill();
+  ctx.fillStyle=SKIN.m;ell(-2.5,.5,2,2.6);ctx.fill();ctx.fillStyle='rgba(240,120,100,.32)';ell(4.6,3,2.4,1.5);ctx.fill();
+  rgDizzy(5,-1);ctx.strokeStyle='#8a4a2a';ctx.lineWidth=1.1;ctx.beginPath();ctx.arc(4.6,4.2,1.6,Math.PI*1.1,Math.PI*1.9);ctx.stroke();
+  const hsv=hatPrev;try{if(R.hat!==undefined)hatPrev=R.hat;headGear(K,0,0);}catch(e){}finally{hatPrev=hsv;}
+  ctx.restore();
+  leg(J.kL,J.fL,P2,false);arm(J.eL,J.hL,S1,false);
+  }finally{SHOE_C=s0;SOLE_C=s1;}};
+// böceklerde şapka
+const _rdi512=rgDrawIns;rgDrawIns=function(R){_rdi512.apply(this,arguments);const h=R.hat;if(!h)return;try{const J=R.J,p=R.p,c=R.I.c,hd=p[J.hd],th=p[J.th];if(!c.hdR)return;
+  const a=Math.atan2(hd.y-th.y,hd.x-th.x);ctx.save();ctx.translate(hd.x,hd.y);ctx.rotate(a);ctx.rotate(-Math.PI/2*0);ctx.translate(0,-c.hdR*.7);const og=P.onGround;P.onGround=false;try{drawHat(h,0,0,.75);}finally{P.onGround=og;}ctx.restore();}catch(e){}};
+// böcek ragdoll'larını gerçek boya yaklaştır
+const _rgd512=rgDraw;rgDraw=function(R,alpha){if(R&&R.kind==='ins'){const m=R.p[R.J.th];ctx.save();ctx.translate(m.x,m.y);const b=R.I.K.body,k=b==='spider'?1.3:b==='butterfly'?1.3:1.6;ctx.scale(k,k);ctx.translate(-m.x,-m.y);try{return _rgd512.apply(this,arguments);}finally{ctx.restore();}}return _rgd512.apply(this,arguments);};
+
 /* ---------- HUD & screens ---------- */
 function txt(t,x,y,size,col,align,wt){t=TL(t);ctx.font=`${wt||800} ${size}px ${FONT}`;ctx.textAlign=align||'left';ctx.textBaseline='middle';ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillText(t,x+2,y+2);ctx.fillStyle=col;ctx.fillText(t,x,y);}
 function crystalIcon(x,y){ctx.fillStyle='#8fd3ff';ctx.beginPath();ctx.moveTo(x,y-8);ctx.lineTo(x+8,y);ctx.lineTo(x,y+8);ctx.lineTo(x-8,y);ctx.closePath();ctx.fill();ctx.fillStyle='#e6a8ff';ctx.beginPath();ctx.moveTo(x,y-4);ctx.lineTo(x+4,y);ctx.lineTo(x,y+4);ctx.lineTo(x-4,y);ctx.closePath();ctx.fill();}
@@ -8161,7 +8201,7 @@ function drawMenu(){
   {const Sn=SEAS[SEASON.s];txt(Sn.ic+' '+Sn.n+(SEASON.yilbasi?' • YILBAŞI':SEASON.cadilar?' • CADILAR':''),p.x+16,p.y+22,12,Sn.c,'left',900);}
   txt('Zorluk: '+DIFF_N[SET.diff],p.x+w-16,p.y+22,12,DIFF_C[SET.diff],'right',900);
   const pul=.7+.3*Math.sin(time*5);ctx.globalAlpha=(typeof SG!=='undefined'&&SG)?0:pul;txt(touch?'BAŞLAMAK İÇİN DOKUN':'BAŞLAMAK İÇİN BOŞLUK',cx,p.y+380,20,'#ffd36a','center',900);ctx.globalAlpha=1;
-  txt('v5.11  •  Her kostüme özel ragdoll! Kâbus Skritch yere vurunca platformlar çöküyor.',cx,p.y+406,Math.min(12,w/50),'#9fe6ff','center',700);
+  txt('v5.12  •  Ragdoll artık gerçek boyda ve kıyafetlerinle!',cx,p.y+406,Math.min(12,w/50),'#9fe6ff','center',700);
   if(extOK)txt(EXT_CREDIT,cx,VH-offY-14,12,'#cdb48c','center',600);
   const K=SKINS[skin],sy=p.y+282;
   ctx.fillStyle='rgba(255,255,255,.07)';rr(cx-150,sy-24,300,48,14);ctx.fill();
