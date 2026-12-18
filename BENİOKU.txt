@@ -1,4 +1,4 @@
-TERMİT KAÇIŞI v5.12 — UYGULAMA PAKETİ
+TERMİT KAÇIŞI v5.13 — UYGULAMA PAKETİ
 =====================================
 
 Bu klasör, oyunun telefona kurulabilen uygulama (PWA) sürümüdür.
@@ -6,6 +6,7 @@ Bu klasör, oyunun telefona kurulabilen uygulama (PWA) sürümüdür.
 yatay ekran ayarı), sw.js (çevrimdışı çalışma), icon-192.png / icon-512.png
 (uygulama ikonu), cover.png (kapak / mağaza görseli).
 
+v5.13: Biyom bossları + Zorlu Geçitler
 v5.12: Ragdoll gerçek boy + kıyafetler
 v5.11: Kostüme özel ragdoll + platform çöküşü
 v5.10: Darbe ragdoll + 2x Kâbus Skritch
